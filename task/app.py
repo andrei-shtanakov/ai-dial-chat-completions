@@ -1,33 +1,75 @@
 import asyncio
 
 from task.clients.client import DialClient
+from task.clients.custom_client import CustomDialClient
 from task.constants import DEFAULT_SYSTEM_PROMPT
 from task.models.conversation import Conversation
 from task.models.message import Message
 from task.models.role import Role
 
+# Default model to use
+DEFAULT_MODEL = "gpt-4o"
+
 
 async def start(stream: bool) -> None:
-    #TODO:
-    # 1.1. Create DialClient
-    # (you can get available deployment_name via https://ai-proxy.lab.epam.com/openai/models
-    #  you can import Postman collection to make a request, file in the project root `dial-basics.postman_collection.json`
-    #  don't forget to add your API_KEY)
-    # 1.2. Create CustomDialClient
-    # 2. Create Conversation object
-    # 3. Get System prompt from console or use default -> constants.DEFAULT_SYSTEM_PROMPT and add to conversation
-    #    messages.
-    # 4. Use infinite cycle (while True) and get yser message from console
-    # 5. If user message is `exit` then stop the loop
-    # 6. Add user message to conversation history (role 'user')
-    # 7. If `stream` param is true -> call DialClient#stream_completion()
-    #    else -> call DialClient#get_completion()
-    # 8. Add generated message to history
-    # 9. Test it with DialClient and CustomDialClient
-    # 10. In CustomDialClient add print of whole request and response to see what you send and what you get in response
-    raise NotImplementedError
+    """
+    Main chat loop that handles user interaction with the DIAL API.
+
+    Args:
+        stream: If True, use streaming completion; otherwise use regular completion.
+    """
+    # Create client instance (choose DialClient or CustomDialClient)
+    # Using DialClient (official aidial-client library)
+    # client = DialClient(deployment_name=DEFAULT_MODEL)
+    # Alternative: Using CustomDialClient (raw HTTP)
+    client = CustomDialClient(deployment_name=DEFAULT_MODEL)
+
+    # Create conversation to store chat history
+    conversation = Conversation()
+
+    # Get system prompt from user or use default
+    print("Provide System prompt or press 'enter' to continue.")
+    system_input = input("> ").strip()
+    system_prompt = system_input if system_input else DEFAULT_SYSTEM_PROMPT
+
+    # Add system message to conversation
+    system_message = Message(role=Role.SYSTEM, content=system_prompt)
+    conversation.add_message(system_message)
+
+    print("\nType your question or 'exit' to quit.")
+
+    # Main chat loop
+    while True:
+        # Get user input
+        user_input = input("> ").strip()
+
+        # Check for exit command
+        if user_input.lower() == "exit":
+            print("Exiting the chat. Goodbye!")
+            break
+
+        # Skip empty input
+        if not user_input:
+            continue
+
+        # Add user message to conversation history
+        user_message = Message(role=Role.USER, content=user_input)
+        conversation.add_message(user_message)
+
+        # Get AI response based on stream parameter
+        try:
+            if stream:
+                ai_message = await client.stream_completion(conversation.get_messages())
+            else:
+                ai_message = client.get_completion(conversation.get_messages())
+
+            # Add AI response to conversation history
+            conversation.add_message(ai_message)
+        except Exception as e:
+            print(f"Error: {e}")
+
+        print()
 
 
-asyncio.run(
-    start(True)
-)
+if __name__ == "__main__":
+    asyncio.run(start(stream=True))

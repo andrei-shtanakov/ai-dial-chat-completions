@@ -1,122 +1,5104 @@
 {
-	"info": {
-		"_postman_id": "e17b84df-cb1e-45c4-9fcf-66f128ff23f5",
-		"name": "dial-basics",
-		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-		"_exporter_id": "13054272"
-	},
-	"item": [
-		{
-			"name": "models",
-			"request": {
-				"auth": {
-					"type": "noauth"
-				},
-				"method": "GET",
-				"header": [
-					{
-						"key": "Api-Key",
-						"value": "YOUR_API_KEY",
-						"type": "text"
-					}
-				],
-				"url": {
-					"raw": "https://ai-proxy.lab.epam.com/openai/models",
-					"protocol": "https",
-					"host": [
-						"ai-proxy",
-						"lab",
-						"epam",
-						"com"
-					],
-					"path": [
-						"openai",
-						"models"
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "applications",
-			"request": {
-				"auth": {
-					"type": "noauth"
-				},
-				"method": "GET",
-				"header": [
-					{
-						"key": "Api-Key",
-						"value": "YOUR_API_KEY",
-						"type": "text"
-					}
-				],
-				"url": {
-					"raw": "https://ai-proxy.lab.epam.com/openai/applications",
-					"protocol": "https",
-					"host": [
-						"ai-proxy",
-						"lab",
-						"epam",
-						"com"
-					],
-					"path": [
-						"openai",
-						"applications"
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "gpt/chat/completion Copy",
-			"request": {
-				"auth": {
-					"type": "noauth"
-				},
-				"method": "POST",
-				"header": [
-					{
-						"key": "Api-Key",
-						"value": "YOUR_API_KEY"
-					},
-					{
-						"key": "accept",
-						"value": "application/json"
-					},
-					{
-						"key": "Content-Type",
-						"value": "application/json"
-					}
-				],
-				"body": {
-					"mode": "raw",
-					"raw": "{\n    \"stream\": false,\n    \"messages\": [\n        {\n            \"role\": \"user\",\n            \"content\": \"Can I add `strict`: true, when using anthropic models?\"\n        }\n    ]\n}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
-				"url": {
-					"raw": "https://ai-proxy.lab.epam.com/openai/deployments/gpt-4o-2024-08-06/chat/completions",
-					"protocol": "https",
-					"host": [
-						"ai-proxy",
-						"lab",
-						"epam",
-						"com"
-					],
-					"path": [
-						"openai",
-						"deployments",
-						"gpt-4o-2024-08-06",
-						"chat",
-						"completions"
-					]
-				}
-			},
-			"response": []
-		}
-	]
+  "data" : [
+    {
+      "id" : "dall-e-3",
+      "description" : "DALL-E is a machine-learning model developed by OpenAI. It is designed to produce images from language descriptions, a process known as text-to-image descriptions or prompts.\n\nThe system can generate realistic images just from a description of the scene. DALL-E is a neural network algorithm that creates accurate pictures from short phrases provided by the user. It comprehends language through textual descriptions and from “learning” information provided in its datasets by users and developers.",
+      "lifecycle_status" : "generally-available",
+      "owner" : "organization-owner",
+      "created_at" : 1691640000000,
+      "pricing" : {
+        "prompt" : "0",
+        "completion" : "0.04",
+        "unit" : "token"
+      },
+      "defaults" : {
+
+      },
+      "capabilities" : {
+        "embeddings" : false,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : true
+      },
+      "icon_url" : "https://chat.lab.epam.com/themes/gpt3.svg",
+      "object" : "model",
+      "display_name" : "OpenAI DALL-E 3",
+      "display_version" : "3",
+      "updated_at" : 1691640000000,
+      "description_keywords" : [
+        "Image Generation",
+        "Azure"
+      ],
+      "reference" : "dall-e-3",
+      "max_retry_attempts" : 5,
+      "model" : "dall-e-3",
+      "status" : "succeeded",
+      "features" : {
+        "temperature" : true,
+        "tokenize" : false,
+        "system_prompt" : false,
+        "addons" : true,
+        "configuration" : true,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : false,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      }
+    },
+    {
+      "status" : "succeeded",
+      "defaults" : {
+        "max_tokens" : 8000
+      },
+      "reference" : "gpt-4",
+      "tokenizer_model" : "gpt-4-0314",
+      "updated_at" : 1732060800000,
+      "icon_url" : "https://chat.lab.epam.com/themes/gpt4.svg",
+      "owner" : "organization-owner",
+      "object" : "model",
+      "max_retry_attempts" : 5,
+      "input_attachment_types" : [
+        "*/*"
+      ],
+      "capabilities" : {
+        "embeddings" : false,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : true
+      },
+      "id" : "gpt-4",
+      "description_keywords" : [
+        "Text Generation",
+        "Image Recognition",
+        "Azure",
+        "Functions",
+        "Structured Output"
+      ],
+      "lifecycle_status" : "generally-available",
+      "model" : "gpt-4",
+      "pricing" : {
+        "prompt" : "0.0000025",
+        "completion" : "0.00001",
+        "unit" : "token"
+      },
+      "display_name" : "OpenAI GPT-4 Latest",
+      "display_version" : "GPT-4o 2024-11-20",
+      "created_at" : 1732060800000,
+      "features" : {
+        "temperature" : true,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : true,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : true,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      },
+      "limits" : {
+        "max_prompt_tokens" : 64000
+      },
+      "description" : "GPT-4o is a multimodal generative pre-trained transformer developed by OpenAI and released in November 2024.\n\nThis latest version features a context window of 128K tokens and supports generating up to 16.4K tokens per request. It is designed to provide more natural, engaging, and tailored writing, improving relevance and readability. Additionally, GPT-4o excels in handling complex queries with minimal resources, offering deeper insights and more thorough responses when working with uploaded files."
+    },
+    {
+      "status" : "succeeded",
+      "defaults" : {
+
+      },
+      "reference" : "gpt-4o-2024-05-13",
+      "tokenizer_model" : "gpt-4-0314",
+      "updated_at" : 1715558400000,
+      "icon_url" : "https://chat.lab.epam.com/themes/gpt4.svg",
+      "owner" : "organization-owner",
+      "object" : "model",
+      "max_retry_attempts" : 5,
+      "input_attachment_types" : [
+        "*/*"
+      ],
+      "capabilities" : {
+        "embeddings" : false,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : true
+      },
+      "id" : "gpt-4o-2024-05-13",
+      "description_keywords" : [
+        "Text Generation",
+        "Image Recognition",
+        "Azure",
+        "Functions"
+      ],
+      "lifecycle_status" : "generally-available",
+      "model" : "gpt-4o-2024-05-13",
+      "pricing" : {
+        "prompt" : "0.000005",
+        "completion" : "0.000015",
+        "unit" : "token"
+      },
+      "display_name" : "OpenAI GPT-4o",
+      "display_version" : "2024-05-13",
+      "created_at" : 1715558400000,
+      "features" : {
+        "temperature" : true,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : true,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : true,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      },
+      "limits" : {
+        "max_total_tokens" : 128000
+      },
+      "description" : "GPT-4o is a multimodal generative pre-trained transformer developed by OpenAI and released in May 2024.\n\nIt is OpenAI new flagship model that integrates text, vision, and audio capabilities, setting a new standard for generative and conversational AI experiences. It is engineered for speed and efficiency, with an advanced ability to handle complex queries with minimal resources."
+    },
+    {
+      "status" : "succeeded",
+      "defaults" : {
+
+      },
+      "reference" : "gpt-4o-2024-08-06",
+      "tokenizer_model" : "gpt-4-0314",
+      "updated_at" : 1722902400000,
+      "icon_url" : "https://chat.lab.epam.com/themes/gpt4.svg",
+      "owner" : "organization-owner",
+      "object" : "model",
+      "max_retry_attempts" : 5,
+      "input_attachment_types" : [
+        "*/*"
+      ],
+      "capabilities" : {
+        "embeddings" : false,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : true
+      },
+      "id" : "gpt-4o-2024-08-06",
+      "description_keywords" : [
+        "Text Generation",
+        "Image Recognition",
+        "Azure",
+        "Functions",
+        "Structured Output"
+      ],
+      "lifecycle_status" : "generally-available",
+      "model" : "gpt-4o-2024-08-06",
+      "pricing" : {
+        "prompt" : "0.00000275",
+        "completion" : "0.000011",
+        "unit" : "token"
+      },
+      "display_name" : "OpenAI GPT-4o",
+      "display_version" : "2024-08-06",
+      "created_at" : 1722902400000,
+      "features" : {
+        "temperature" : true,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : true,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : true,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      },
+      "limits" : {
+        "max_total_tokens" : 128000
+      },
+      "description" : "GPT-4o is a multimodal generative pre-trained transformer developed by OpenAI and released in May 2024.\n\nIt is OpenAI new flagship model that integrates text, vision, and audio capabilities, setting a new standard for generative and conversational AI experiences. It is engineered for speed and efficiency, with an advanced ability to handle complex queries with minimal resources."
+    },
+    {
+      "status" : "succeeded",
+      "defaults" : {
+
+      },
+      "reference" : "gpt-4o-2024-11-20",
+      "tokenizer_model" : "gpt-4-0314",
+      "updated_at" : 1732060800000,
+      "icon_url" : "https://chat.lab.epam.com/themes/gpt4.svg",
+      "owner" : "organization-owner",
+      "object" : "model",
+      "max_retry_attempts" : 20,
+      "input_attachment_types" : [
+        "*/*"
+      ],
+      "capabilities" : {
+        "embeddings" : false,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : true
+      },
+      "id" : "gpt-4o-2024-11-20",
+      "description_keywords" : [
+        "Text Generation",
+        "Image Recognition",
+        "Azure",
+        "Functions",
+        "Structured Output"
+      ],
+      "lifecycle_status" : "generally-available",
+      "model" : "gpt-4o-2024-11-20",
+      "pricing" : {
+        "prompt" : "0.0000025",
+        "completion" : "0.00001",
+        "unit" : "token"
+      },
+      "display_name" : "OpenAI GPT-4o",
+      "display_version" : "2024-11-20",
+      "created_at" : 1732060800000,
+      "features" : {
+        "temperature" : true,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : true,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : true,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      },
+      "limits" : {
+        "max_total_tokens" : 128000
+      },
+      "description" : "GPT-4o is a multimodal generative pre-trained transformer developed by OpenAI and released in November 2024.\n\nThis latest version features a context window of 128K tokens and supports generating up to 16.4K tokens per request. It is designed to provide more natural, engaging, and tailored writing, improving relevance and readability. Additionally, GPT-4o excels in handling complex queries with minimal resources, offering deeper insights and more thorough responses when working with uploaded files."
+    },
+    {
+      "status" : "succeeded",
+      "defaults" : {
+
+      },
+      "reference" : "gpt-4o",
+      "tokenizer_model" : "gpt-4-0314",
+      "updated_at" : 1732060800000,
+      "icon_url" : "https://chat.lab.epam.com/themes/gpt4.svg",
+      "owner" : "organization-owner",
+      "object" : "model",
+      "max_retry_attempts" : 5,
+      "input_attachment_types" : [
+        "*/*"
+      ],
+      "capabilities" : {
+        "embeddings" : false,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : true
+      },
+      "id" : "gpt-4o",
+      "description_keywords" : [
+        "Text Generation",
+        "Image Recognition",
+        "Azure",
+        "Functions",
+        "Structured Output"
+      ],
+      "lifecycle_status" : "generally-available",
+      "model" : "gpt-4o",
+      "pricing" : {
+        "prompt" : "0.0000025",
+        "completion" : "0.00001",
+        "unit" : "token"
+      },
+      "display_name" : "OpenAI GPT-4o",
+      "display_version" : "Latest",
+      "created_at" : 1732060800000,
+      "features" : {
+        "temperature" : true,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : true,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : true,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      },
+      "limits" : {
+        "max_total_tokens" : 128000
+      },
+      "description" : "GPT-4o is a multimodal generative pre-trained transformer developed by OpenAI and released in November 2024.\n\nThis latest version features a context window of 128K tokens and supports generating up to 16.4K tokens per request. It is designed to provide more natural, engaging, and tailored writing, improving relevance and readability. Additionally, GPT-4o excels in handling complex queries with minimal resources, offering deeper insights and more thorough responses when working with uploaded files."
+    },
+    {
+      "status" : "succeeded",
+      "defaults" : {
+
+      },
+      "reference" : "gpt-4o-mini-2024-07-18",
+      "tokenizer_model" : "gpt-4-0314",
+      "updated_at" : 1721260800000,
+      "icon_url" : "https://chat.lab.epam.com/themes/gpt4.svg",
+      "owner" : "organization-owner",
+      "object" : "model",
+      "max_retry_attempts" : 5,
+      "input_attachment_types" : [
+        "*/*"
+      ],
+      "capabilities" : {
+        "embeddings" : false,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : true
+      },
+      "id" : "gpt-4o-mini-2024-07-18",
+      "description_keywords" : [
+        "Text Generation",
+        "Image Recognition",
+        "Azure",
+        "Functions",
+        "Structured Output"
+      ],
+      "lifecycle_status" : "generally-available",
+      "model" : "gpt-4o-mini-2024-07-18",
+      "pricing" : {
+        "prompt" : "0.000000165",
+        "completion" : "0.00000066",
+        "unit" : "token"
+      },
+      "display_name" : "OpenAI GPT-4o mini",
+      "display_version" : "2024-07-18",
+      "created_at" : 1721260800000,
+      "features" : {
+        "temperature" : true,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : true,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : true,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      },
+      "limits" : {
+        "max_total_tokens" : 128000
+      },
+      "description" : "The GPT-4o mini model is a smaller, faster, and cheaper version of the GPT-4o AI model developed by OpenAI.\n\nIt is designed to replace the GPT-3.5 Turbo model, which was the default for free ChatGPT users and the cheapest option for developers building applications on OpenAI technology"
+    },
+    {
+      "status" : "succeeded",
+      "defaults" : {
+
+      },
+      "reference" : "gpt-4.1-2025-04-14",
+      "tokenizer_model" : "gpt-4-0314",
+      "updated_at" : 1744719879000,
+      "icon_url" : "https://chat.lab.epam.com/themes/gpt4.svg",
+      "owner" : "organization-owner",
+      "object" : "model",
+      "max_retry_attempts" : 5,
+      "input_attachment_types" : [
+        "*/*"
+      ],
+      "capabilities" : {
+        "embeddings" : false,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : true
+      },
+      "id" : "gpt-4.1-2025-04-14",
+      "description_keywords" : [
+        "Text Generation",
+        "Image Recognition",
+        "Structured Output",
+        "Functions",
+        "Azure"
+      ],
+      "lifecycle_status" : "generally-available",
+      "model" : "gpt-4.1-2025-04-14",
+      "pricing" : {
+        "prompt" : "0.000002",
+        "completion" : "0.000008",
+        "unit" : "token"
+      },
+      "display_name" : "OpenAI GPT-4.1",
+      "display_version" : "2025-04-14",
+      "created_at" : 1744719879000,
+      "features" : {
+        "temperature" : true,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : true,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : true,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      },
+      "limits" : {
+        "max_total_tokens" : 81920
+      },
+      "description" : "The latest iteration of the GPT-4o model, trained to excel at coding and instruction-following tasks. This model will improve the quality of agentic workflows and accelerate the productivity of developers across all scenarios."
+    },
+    {
+      "status" : "succeeded",
+      "defaults" : {
+
+      },
+      "reference" : "gpt-4.1-nano-2025-04-14",
+      "tokenizer_model" : "gpt-4-0314",
+      "updated_at" : 1744719879000,
+      "icon_url" : "https://chat.lab.epam.com/themes/gpt4.svg",
+      "owner" : "organization-owner",
+      "object" : "model",
+      "max_retry_attempts" : 5,
+      "input_attachment_types" : [
+        "*/*"
+      ],
+      "capabilities" : {
+        "embeddings" : false,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : true
+      },
+      "id" : "gpt-4.1-nano-2025-04-14",
+      "description_keywords" : [
+        "Text Generation",
+        "Image Recognition",
+        "Structured Output",
+        "Functions",
+        "Azure"
+      ],
+      "lifecycle_status" : "generally-available",
+      "model" : "gpt-4.1-nano-2025-04-14",
+      "pricing" : {
+        "prompt" : "0.0000001",
+        "completion" : "0.0000004",
+        "unit" : "token"
+      },
+      "display_name" : "OpenAI GPT-4.1 nano",
+      "display_version" : "2025-04-14",
+      "created_at" : 1744719879000,
+      "features" : {
+        "temperature" : true,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : true,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : true,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      },
+      "limits" : {
+        "max_total_tokens" : 81920
+      },
+      "description" : "A fast and efficient version of GPT-4.1, optimized for coding and instruction-following in resource-constrained environments."
+    },
+    {
+      "status" : "succeeded",
+      "defaults" : {
+
+      },
+      "reference" : "gpt-4.1-mini-2025-04-14",
+      "tokenizer_model" : "gpt-4-0314",
+      "updated_at" : 1744719879000,
+      "icon_url" : "https://chat.lab.epam.com/themes/gpt4.svg",
+      "owner" : "organization-owner",
+      "object" : "model",
+      "max_retry_attempts" : 5,
+      "input_attachment_types" : [
+        "*/*"
+      ],
+      "capabilities" : {
+        "embeddings" : false,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : true
+      },
+      "id" : "gpt-4.1-mini-2025-04-14",
+      "description_keywords" : [
+        "Text Generation",
+        "Image Recognition",
+        "Structured Output",
+        "Functions",
+        "Azure"
+      ],
+      "lifecycle_status" : "generally-available",
+      "model" : "gpt-4.1-mini-2025-04-14",
+      "pricing" : {
+        "prompt" : "0.0000004",
+        "completion" : "0.0000016",
+        "unit" : "token"
+      },
+      "display_name" : "OpenAI GPT-4.1 mini",
+      "display_version" : "2025-04-14",
+      "created_at" : 1744719879000,
+      "features" : {
+        "temperature" : true,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : true,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : true,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      },
+      "limits" : {
+        "max_total_tokens" : 81920
+      },
+      "description" : "A lightweight version of GPT-4.1, ideal for quick coding tasks, simple instruction following, and applications where low latency is critical"
+    },
+    {
+      "status" : "succeeded",
+      "defaults" : {
+
+      },
+      "reference" : "gpt-5-2025-08-07",
+      "tokenizer_model" : "gpt-4-0314",
+      "updated_at" : 1754542800000,
+      "icon_url" : "https://chat.lab.epam.com/themes/gpt3.svg",
+      "owner" : "organization-owner",
+      "object" : "model",
+      "max_retry_attempts" : 5,
+      "input_attachment_types" : [
+        "*/*"
+      ],
+      "capabilities" : {
+        "embeddings" : false,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : true
+      },
+      "id" : "gpt-5-2025-08-07",
+      "description_keywords" : [
+        "Azure",
+        "Functions",
+        "Reasoning",
+        "Text Generation",
+        "Image Recognition"
+      ],
+      "lifecycle_status" : "generally-available",
+      "model" : "gpt-5-2025-08-07",
+      "pricing" : {
+        "prompt" : "0.00000125",
+        "completion" : "0.00001",
+        "unit" : "token"
+      },
+      "display_name" : "GPT-5",
+      "display_version" : "2025-08-07",
+      "created_at" : 1754542800000,
+      "features" : {
+        "temperature" : false,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : false,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : false,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      },
+      "limits" : {
+        "max_total_tokens" : 400000,
+        "max_completion_tokens" : 128000
+      },
+      "description" : "OpenAI’s new flagship model, GPT-5 - a full reasoning model provides deep, richer reasoning for analytics and complex tasks, like code generation, with a 272k token context"
+    },
+    {
+      "status" : "succeeded",
+      "defaults" : {
+
+      },
+      "reference" : "gpt-5-codex-2025-09-15",
+      "tokenizer_model" : "gpt-4-0314",
+      "updated_at" : 1730343600000,
+      "icon_url" : "https://chat.lab.epam.com/themes/gpt3.svg",
+      "owner" : "organization-owner",
+      "object" : "model",
+      "max_retry_attempts" : 5,
+      "input_attachment_types" : [
+        "*/*"
+      ],
+      "capabilities" : {
+        "embeddings" : false,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : true
+      },
+      "id" : "gpt-5-codex-2025-09-15",
+      "description_keywords" : [
+        "Azure",
+        "Functions",
+        "Reasoning",
+        "Text Generation",
+        "Image Recognition"
+      ],
+      "lifecycle_status" : "generally-available",
+      "model" : "gpt-5-codex-2025-09-15",
+      "pricing" : {
+        "prompt" : "0.00000125",
+        "completion" : "0.00001",
+        "unit" : "token"
+      },
+      "display_name" : "GPT-5",
+      "display_version" : "codex-2025-09-15",
+      "created_at" : 1754542800000,
+      "features" : {
+        "temperature" : false,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : false,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : false,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      },
+      "limits" : {
+        "max_total_tokens" : 400000,
+        "max_completion_tokens" : 128000
+      },
+      "description" : "OpenAI’s new flagship model, GPT-5 - a full reasoning model provides deep, richer reasoning for analytics and complex tasks, like code generation, with a 272k token context"
+    },
+    {
+      "status" : "succeeded",
+      "defaults" : {
+
+      },
+      "reference" : "gpt-5-chat-2025-08-07",
+      "tokenizer_model" : "gpt-4-0314",
+      "updated_at" : 1754542800000,
+      "icon_url" : "https://chat.lab.epam.com/themes/gpt3.svg",
+      "owner" : "organization-owner",
+      "object" : "model",
+      "max_retry_attempts" : 5,
+      "input_attachment_types" : [
+        "*/*"
+      ],
+      "capabilities" : {
+        "embeddings" : false,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : true
+      },
+      "id" : "gpt-5-chat-2025-08-07",
+      "description_keywords" : [
+        "Azure",
+        "Functions",
+        "Reasoning",
+        "Text Generation",
+        "Image Recognition"
+      ],
+      "lifecycle_status" : "generally-available",
+      "model" : "gpt-5-chat-2025-08-07",
+      "pricing" : {
+        "prompt" : "0.00000125",
+        "completion" : "0.00001",
+        "unit" : "token"
+      },
+      "display_name" : "GPT-5",
+      "display_version" : "chat-2025-08-07",
+      "created_at" : 1754542800000,
+      "features" : {
+        "temperature" : false,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : false,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : false,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      },
+      "limits" : {
+        "max_total_tokens" : 400000,
+        "max_completion_tokens" : 128000
+      },
+      "description" : "OpenAI’s new flagship model, GPT-5 - a full reasoning model provides deep, richer reasoning for analytics and complex tasks, like code generation, with a 272k token context"
+    },
+    {
+      "status" : "succeeded",
+      "defaults" : {
+
+      },
+      "reference" : "gpt-5-mini-2025-08-07",
+      "tokenizer_model" : "gpt-4-0314",
+      "updated_at" : 1754542800000,
+      "icon_url" : "https://chat.lab.epam.com/themes/gpt3.svg",
+      "owner" : "organization-owner",
+      "object" : "model",
+      "max_retry_attempts" : 5,
+      "input_attachment_types" : [
+        "*/*"
+      ],
+      "capabilities" : {
+        "embeddings" : false,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : true
+      },
+      "id" : "gpt-5-mini-2025-08-07",
+      "description_keywords" : [
+        "Azure",
+        "Functions",
+        "Reasoning",
+        "Text Generation",
+        "Image Recognition"
+      ],
+      "lifecycle_status" : "generally-available",
+      "model" : "gpt-5-mini-2025-08-07",
+      "pricing" : {
+        "prompt" : "0.00000025",
+        "completion" : "0.000002",
+        "unit" : "token"
+      },
+      "display_name" : "GPT-5 mini",
+      "display_version" : "2025-08-07",
+      "created_at" : 1754542800000,
+      "features" : {
+        "temperature" : false,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : false,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : false,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      },
+      "limits" : {
+        "max_total_tokens" : 400000,
+        "max_completion_tokens" : 128000
+      },
+      "description" : "OpenAI’s new flagship model, GPT-5 mini - powers real-time experiences for apps and agents that require reasoning, tool calling to solve customer problems."
+    },
+    {
+      "status" : "succeeded",
+      "defaults" : {
+
+      },
+      "reference" : "gpt-5-nano-2025-08-07",
+      "tokenizer_model" : "gpt-4-0314",
+      "updated_at" : 1754542800000,
+      "icon_url" : "https://chat.lab.epam.com/themes/gpt3.svg",
+      "owner" : "organization-owner",
+      "object" : "model",
+      "max_retry_attempts" : 5,
+      "input_attachment_types" : [
+        "*/*"
+      ],
+      "capabilities" : {
+        "embeddings" : false,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : true
+      },
+      "id" : "gpt-5-nano-2025-08-07",
+      "description_keywords" : [
+        "Azure",
+        "Functions",
+        "Reasoning",
+        "Text Generation",
+        "Image Recognition"
+      ],
+      "lifecycle_status" : "generally-available",
+      "model" : "gpt-5-nano-2025-08-07",
+      "pricing" : {
+        "prompt" : "0.00000005",
+        "completion" : "0.0000004",
+        "unit" : "token"
+      },
+      "display_name" : "GPT-5 nano",
+      "display_version" : "2025-08-07",
+      "created_at" : 1754542800000,
+      "features" : {
+        "temperature" : false,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : false,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : false,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      },
+      "limits" : {
+        "max_total_tokens" : 400000,
+        "max_completion_tokens" : 128000
+      },
+      "description" : "OpenAI’s new flagship model, GPT-5 nano - a new class of reasoning model which focuses on ultra-low-latency and speed with rich Q&A capabilities."
+    },
+    {
+      "id" : "text-embedding-ada-002",
+      "owner" : "organization-owner",
+      "created_at" : 1672534800,
+      "pricing" : {
+        "prompt" : "0.0000001",
+        "unit" : "token"
+      },
+      "defaults" : {
+
+      },
+      "capabilities" : {
+        "embeddings" : true,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : false
+      },
+      "description_keywords" : [
+
+      ],
+      "object" : "model",
+      "display_name" : "OpenAI text-embedding-ada-002",
+      "updated_at" : 1672534800,
+      "lifecycle_status" : "generally-available",
+      "reference" : "text-embedding-ada-002",
+      "max_retry_attempts" : 5,
+      "model" : "text-embedding-ada-002",
+      "status" : "succeeded",
+      "features" : {
+        "temperature" : true,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : true,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : false,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      }
+    },
+    {
+      "id" : "text-embedding-3-small-1",
+      "limits" : {
+        "max_prompt_tokens" : 8192
+      },
+      "owner" : "organization-owner",
+      "created_at" : 1672534800,
+      "pricing" : {
+        "prompt" : "0.00000002",
+        "unit" : "token"
+      },
+      "defaults" : {
+
+      },
+      "capabilities" : {
+        "embeddings" : true,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : false
+      },
+      "description_keywords" : [
+
+      ],
+      "object" : "model",
+      "display_name" : "OpenAI text-embedding-3-small",
+      "updated_at" : 1672534800,
+      "lifecycle_status" : "generally-available",
+      "reference" : "text-embedding-3-small-1",
+      "max_retry_attempts" : 5,
+      "model" : "text-embedding-3-small-1",
+      "status" : "succeeded",
+      "features" : {
+        "temperature" : true,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : true,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : false,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      }
+    },
+    {
+      "id" : "text-embedding-3-large-1",
+      "limits" : {
+        "max_prompt_tokens" : 8192
+      },
+      "owner" : "organization-owner",
+      "created_at" : 1672534800,
+      "pricing" : {
+        "prompt" : "0.00000013",
+        "unit" : "token"
+      },
+      "defaults" : {
+
+      },
+      "capabilities" : {
+        "embeddings" : true,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : false
+      },
+      "description_keywords" : [
+
+      ],
+      "object" : "model",
+      "display_name" : "OpenAI text-embedding-3-large",
+      "updated_at" : 1672534800,
+      "lifecycle_status" : "generally-available",
+      "reference" : "text-embedding-3-large-1",
+      "max_retry_attempts" : 5,
+      "model" : "text-embedding-3-large-1",
+      "status" : "succeeded",
+      "features" : {
+        "temperature" : true,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : true,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : false,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      }
+    },
+    {
+      "status" : "succeeded",
+      "defaults" : {
+
+      },
+      "reference" : "amazon.titan-tg1-large",
+      "updated_at" : 1681426800000,
+      "icon_url" : "https://chat.lab.epam.com/themes/awc.svg",
+      "owner" : "organization-owner",
+      "object" : "model",
+      "max_retry_attempts" : 5,
+      "capabilities" : {
+        "embeddings" : false,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : true
+      },
+      "id" : "amazon.titan-tg1-large",
+      "description_keywords" : [
+        "Text Generation",
+        "AWS"
+      ],
+      "lifecycle_status" : "generally-available",
+      "model" : "amazon.titan-tg1-large",
+      "pricing" : {
+        "prompt" : "0.0000013",
+        "completion" : "0.0000017",
+        "unit" : "token"
+      },
+      "display_name" : "Amazon Titan (EOL)",
+      "display_version" : "TG1 Large (EOL)",
+      "created_at" : 1681426800000,
+      "features" : {
+        "temperature" : true,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : true,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : false,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      },
+      "limits" : {
+        "max_total_tokens" : 8192
+      },
+      "description" : "The amazon.titan-tg1-large is a model from Amazon Titan, a family of Foundation Models pretrained by AWS for various use cases.\n\nIt is suitable for text generation. Amazon Titan models are powerful, general-purpose models built to support a variety of use cases. They are pretrained by AWS on large datasets ."
+    },
+    {
+      "status" : "succeeded",
+      "defaults" : {
+
+      },
+      "reference" : "anthropic.claude-v3-opus",
+      "updated_at" : 1709251200000,
+      "icon_url" : "https://chat.lab.epam.com/themes/anthropic.svg",
+      "owner" : "organization-owner",
+      "object" : "model",
+      "max_retry_attempts" : 5,
+      "input_attachment_types" : [
+        "image/*"
+      ],
+      "capabilities" : {
+        "embeddings" : false,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : true
+      },
+      "id" : "anthropic.claude-v3-opus",
+      "description_keywords" : [
+        "Text Generation",
+        "Functions",
+        "AWS"
+      ],
+      "lifecycle_status" : "generally-available",
+      "model" : "anthropic.claude-v3-opus",
+      "pricing" : {
+        "prompt" : "0.00001500",
+        "completion" : "0.00007500",
+        "unit" : "token"
+      },
+      "display_name" : "Anthropic Claude 3 Opus",
+      "display_version" : "20240229-v1:0",
+      "created_at" : 1709251200000,
+      "features" : {
+        "temperature" : true,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : true,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : true,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      },
+      "limits" : {
+        "max_prompt_tokens" : 200000
+      },
+      "description" : "Anthropic's Claude 3 Opus is part of the Claude 3 model family, which is known for setting new industry benchmarks across a wide range of cognitive tasks.\n\nThe Claude 3 family includes three models: Haiku, Sonnet, and Opus, with Opus being the highest-performing model. It is capable of handling complex analysis, longer tasks with many steps, and higher-order math and coding tasks. The default version of Claude 3, Opus, has a context window of 200,000 tokens, but this is being expanded to 1 million for specific use cases"
+    },
+    {
+      "status" : "succeeded",
+      "defaults" : {
+
+      },
+      "reference" : "anthropic.claude-v3-5-sonnet-v1",
+      "updated_at" : 1718924400000,
+      "icon_url" : "https://chat.lab.epam.com/themes/anthropic.svg",
+      "owner" : "organization-owner",
+      "object" : "model",
+      "max_retry_attempts" : 5,
+      "input_attachment_types" : [
+        "image/*"
+      ],
+      "capabilities" : {
+        "embeddings" : false,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : true
+      },
+      "id" : "anthropic.claude-v3-5-sonnet-v1",
+      "description_keywords" : [
+        "Text Generation",
+        "Image Recognition",
+        "AWS",
+        "Functions",
+        "Development"
+      ],
+      "lifecycle_status" : "generally-available",
+      "model" : "anthropic.claude-v3-5-sonnet-v1",
+      "pricing" : {
+        "prompt" : "0.00000300",
+        "completion" : "0.00001500",
+        "unit" : "token"
+      },
+      "display_name" : "Anthropic Claude 3.5 Sonnet",
+      "display_version" : "V1",
+      "created_at" : 1718924400000,
+      "features" : {
+        "temperature" : true,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : true,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : true,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      },
+      "limits" : {
+        "max_prompt_tokens" : 200000
+      },
+      "description" : "Anthropic's Claude 3.5 Sonnet is a significant advancement in the field of generative AI and large language models (LLMs).\n\nIt is known for its unprecedented intelligence, enhanced speed, and advanced capabilities across various domains. The model sets a new standard for what AI can achieve, with sophisticated reasoning and coding abilities, a commitment to safety, and a focus on user-driven development"
+    },
+    {
+      "status" : "succeeded",
+      "defaults" : {
+
+      },
+      "reference" : "anthropic.claude-v3-5-sonnet-v2",
+      "updated_at" : 1729638000000,
+      "icon_url" : "https://chat.lab.epam.com/themes/anthropic.svg",
+      "owner" : "organization-owner",
+      "object" : "model",
+      "max_retry_attempts" : 5,
+      "input_attachment_types" : [
+        "image/*"
+      ],
+      "capabilities" : {
+        "embeddings" : false,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : true
+      },
+      "id" : "anthropic.claude-v3-5-sonnet-v2",
+      "description_keywords" : [
+        "Text Generation",
+        "Image Recognition",
+        "AWS",
+        "Functions",
+        "Development"
+      ],
+      "lifecycle_status" : "generally-available",
+      "model" : "anthropic.claude-v3-5-sonnet-v2",
+      "pricing" : {
+        "prompt" : "0.00000300",
+        "completion" : "0.00001500",
+        "unit" : "token"
+      },
+      "display_name" : "Anthropic Claude 3.5 Sonnet",
+      "display_version" : "V2",
+      "created_at" : 1729638000000,
+      "features" : {
+        "temperature" : true,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : true,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : true,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      },
+      "limits" : {
+        "max_prompt_tokens" : 200000
+      },
+      "description" : "Anthropic's Claude 3.5 Sonnet is a significant advancement in the field of generative AI and large language models (LLMs).\n\nIt is known for its unprecedented intelligence, enhanced speed, and advanced capabilities across various domains. The model sets a new standard for what AI can achieve, with sophisticated reasoning and coding abilities, a commitment to safety, and a focus on user-driven development"
+    },
+    {
+      "status" : "succeeded",
+      "defaults" : {
+
+      },
+      "reference" : "anthropic.claude-v3-5-sonnet",
+      "updated_at" : 1729638000000,
+      "icon_url" : "https://chat.lab.epam.com/themes/anthropic.svg",
+      "owner" : "organization-owner",
+      "object" : "model",
+      "max_retry_attempts" : 5,
+      "input_attachment_types" : [
+        "image/*"
+      ],
+      "capabilities" : {
+        "embeddings" : false,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : true
+      },
+      "id" : "anthropic.claude-v3-5-sonnet",
+      "description_keywords" : [
+        "Text Generation",
+        "Image Recognition",
+        "AWS",
+        "Functions",
+        "Development"
+      ],
+      "lifecycle_status" : "generally-available",
+      "model" : "anthropic.claude-v3-5-sonnet",
+      "pricing" : {
+        "prompt" : "0.00000300",
+        "completion" : "0.00001500",
+        "unit" : "token"
+      },
+      "display_name" : "Anthropic Claude 3.5 Sonnet",
+      "display_version" : "Latest",
+      "created_at" : 1729638000000,
+      "features" : {
+        "temperature" : true,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : true,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : true,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      },
+      "limits" : {
+        "max_prompt_tokens" : 200000
+      },
+      "description" : "Anthropic's Claude 3.5 Sonnet is a significant advancement in the field of generative AI and large language models (LLMs).\n\nIt is known for its unprecedented intelligence, enhanced speed, and advanced capabilities across various domains. The model sets a new standard for what AI can achieve, with sophisticated reasoning and coding abilities, a commitment to safety, and a focus on user-driven development"
+    },
+    {
+      "status" : "succeeded",
+      "defaults" : {
+
+      },
+      "reference" : "anthropic.claude-v3-5-haiku",
+      "updated_at" : 1729638000000,
+      "icon_url" : "https://chat.lab.epam.com/themes/anthropic.svg",
+      "owner" : "organization-owner",
+      "object" : "model",
+      "max_retry_attempts" : 5,
+      "capabilities" : {
+        "embeddings" : false,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : true
+      },
+      "id" : "anthropic.claude-v3-5-haiku",
+      "description_keywords" : [
+        "Text Generation",
+        "Continue Supported",
+        "Functions",
+        "AWS"
+      ],
+      "lifecycle_status" : "generally-available",
+      "model" : "anthropic.claude-v3-5-haiku",
+      "pricing" : {
+        "prompt" : "0.0000008",
+        "completion" : "0.000004",
+        "unit" : "token"
+      },
+      "display_name" : "Anthropic Claude 3.5 Haiku",
+      "display_version" : "20241022-v1:0",
+      "created_at" : 1729638000000,
+      "features" : {
+        "temperature" : true,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : true,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : true,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      },
+      "limits" : {
+        "max_prompt_tokens" : 200000
+      },
+      "description" : "The new Claude 3.5 Haiku combines rapid response times with improved reasoning capabilities, making it ideal for tasks that require both speed and intelligence. Claude 3.5 Haiku improves on its predecessor and matches the performance of Claude 3 Opus (previously Claude’s largest model). Claude 3.5 Haiku can help with use cases such as fast and accurate code suggestions, highly interactive chatbots that need rapid response times for customer service, e-commerce solutions, and educational platforms."
+    },
+    {
+      "status" : "succeeded",
+      "defaults" : {
+        "max_tokens" : 8000
+      },
+      "reference" : "anthropic.claude-v3-haiku",
+      "updated_at" : 1709856000000,
+      "icon_url" : "https://chat.lab.epam.com/themes/anthropic.svg",
+      "owner" : "organization-owner",
+      "object" : "model",
+      "max_retry_attempts" : 5,
+      "input_attachment_types" : [
+        "image/*"
+      ],
+      "capabilities" : {
+        "embeddings" : false,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : true
+      },
+      "id" : "anthropic.claude-v3-haiku",
+      "description_keywords" : [
+        "Text Generation",
+        "Functions",
+        "AWS"
+      ],
+      "lifecycle_status" : "generally-available",
+      "model" : "anthropic.claude-v3-haiku",
+      "pricing" : {
+        "prompt" : "0.00000025",
+        "completion" : "0.00000125",
+        "unit" : "token"
+      },
+      "display_name" : "Anthropic Claude (Legacy)",
+      "display_version" : "3 Haiku",
+      "created_at" : 1709856000000,
+      "features" : {
+        "temperature" : true,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : true,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : true,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      },
+      "limits" : {
+        "max_prompt_tokens" : 200000
+      },
+      "description" : "Anthropic's Claude 3 Haiku is a state-of-the-art large language model that is part of the Claude 3 foundation model family.\n\nIt is the fastest and most compact model in the family, designed for near-instant responsiveness and seamless generative artificial intelligence (AI) experiences that mimic human interactions. It can read a data-dense research paper with charts and graphs in less than three seconds. Claude 3 Haiku has image-to-text vision capabilities, can understand multiple languages besides English, and boasts increased steerability in a 200k context window"
+    },
+    {
+      "status" : "succeeded",
+      "defaults" : {
+        "max_tokens" : 128000
+      },
+      "reference" : "anthropic.claude-3-7-sonnet-20250219-v1:0",
+      "updated_at" : 1740009600000,
+      "icon_url" : "https://chat.lab.epam.com/themes/anthropic.svg",
+      "owner" : "organization-owner",
+      "object" : "model",
+      "max_retry_attempts" : 5,
+      "input_attachment_types" : [
+        "image/*"
+      ],
+      "capabilities" : {
+        "embeddings" : false,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : true
+      },
+      "id" : "anthropic.claude-3-7-sonnet-20250219-v1:0",
+      "description_keywords" : [
+        "Text Generation",
+        "Image Recognition",
+        "AWS",
+        "Functions",
+        "Development",
+        "Reasoning"
+      ],
+      "lifecycle_status" : "generally-available",
+      "model" : "anthropic.claude-3-7-sonnet-20250219-v1:0",
+      "pricing" : {
+        "prompt" : "0.000003",
+        "completion" : "0.000015",
+        "unit" : "token"
+      },
+      "display_name" : "Anthropic Claude 3.7 Sonnet",
+      "display_version" : "20250219-v1:0",
+      "created_at" : 1740009600000,
+      "features" : {
+        "temperature" : true,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : true,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : true,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      },
+      "limits" : {
+        "max_total_tokens" : 200000
+      },
+      "description" : "Claude 3.7 Sonnet is Anthropic's most intelligent model to date and the first Claude model to offer extended thinking—the ability to solve complex problems with careful, step-by-step reasoning. Anthropic is the first AI lab to introduce a single model where users can balance speed and quality by choosing between standard thinking for near-instant responses or extended thinking or advanced reasoning. Claude 3.7 Sonnet is state-of-the-art for coding, and delivers advancements in computer use, agentic capabilities, complex reasoning, and content generation. With frontier performance and more control over speed, Claude 3.7 Sonnet is the ideal choice for powering AI agents, especially customer-facing agents, and complex AI workflows."
+    },
+    {
+      "status" : "succeeded",
+      "defaults" : {
+        "custom_fields" : {
+          "configuration" : {
+            "thinking" : {
+              "type" : "enabled",
+              "budget_tokens" : 32000
+            }
+          }
+        },
+        "max_tokens" : 128000
+      },
+      "reference" : "anthropic.claude-3-7-sonnet-20250219-v1:0-with-thinking",
+      "updated_at" : 1740009600000,
+      "icon_url" : "https://chat.lab.epam.com/themes/anthropic.svg",
+      "owner" : "organization-owner",
+      "object" : "model",
+      "max_retry_attempts" : 5,
+      "input_attachment_types" : [
+        "image/*"
+      ],
+      "capabilities" : {
+        "embeddings" : false,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : true
+      },
+      "id" : "anthropic.claude-3-7-sonnet-20250219-v1:0-with-thinking",
+      "description_keywords" : [
+        "Text Generation",
+        "Image Recognition",
+        "AWS",
+        "Functions",
+        "Development",
+        "Reasoning"
+      ],
+      "lifecycle_status" : "generally-available",
+      "model" : "anthropic.claude-3-7-sonnet-20250219-v1:0-with-thinking",
+      "pricing" : {
+        "prompt" : "0.000003",
+        "completion" : "0.000015",
+        "unit" : "token"
+      },
+      "display_name" : "Anthropic Claude 3.7 Sonnet",
+      "display_version" : "20250219-v1:0 (with Thinking)",
+      "created_at" : 1740009600000,
+      "features" : {
+        "temperature" : true,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : true,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : true,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      },
+      "limits" : {
+        "max_total_tokens" : 200000
+      },
+      "description" : "Claude 3.7 Sonnet is Anthropic's most intelligent model to date and the first Claude model to offer extended thinking—the ability to solve complex problems with careful, step-by-step reasoning. Anthropic is the first AI lab to introduce a single model where users can balance speed and quality by choosing between standard thinking for near-instant responses or extended thinking or advanced reasoning. Claude 3.7 Sonnet is state-of-the-art for coding, and delivers advancements in computer use, agentic capabilities, complex reasoning, and content generation. With frontier performance and more control over speed, Claude 3.7 Sonnet is the ideal choice for powering AI agents, especially customer-facing agents, and complex AI workflows."
+    },
+    {
+      "status" : "succeeded",
+      "defaults" : {
+        "max_tokens" : 64000
+      },
+      "reference" : "anthropic.claude-sonnet-4-20250514-v1:0",
+      "updated_at" : 1747882800000,
+      "icon_url" : "https://chat.lab.epam.com/themes/anthropic.svg",
+      "owner" : "organization-owner",
+      "object" : "model",
+      "max_retry_attempts" : 5,
+      "input_attachment_types" : [
+        "image/*"
+      ],
+      "capabilities" : {
+        "embeddings" : false,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : true
+      },
+      "id" : "anthropic.claude-sonnet-4-20250514-v1:0",
+      "description_keywords" : [
+        "Text Generation",
+        "Image Recognition",
+        "AWS",
+        "Functions",
+        "Development",
+        "Reasoning"
+      ],
+      "lifecycle_status" : "generally-available",
+      "model" : "anthropic.claude-sonnet-4-20250514-v1:0",
+      "pricing" : {
+        "prompt" : "0.000003",
+        "completion" : "0.000015",
+        "unit" : "token"
+      },
+      "display_name" : "Anthropic Claude Sonnet 4",
+      "display_version" : "20250514-v1:0",
+      "created_at" : 1747882800000,
+      "features" : {
+        "temperature" : true,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : true,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : true,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      },
+      "limits" : {
+        "max_total_tokens" : 200000
+      },
+      "description" : "Claude Sonnet 4 complements Opus 4 by balancing performance, responsiveness, and cost, making it well-suited for high-volume production workloads. It's optimized for everyday development tasks with enhanced performance, such as powering code reviews, implementing bug fixes, and new feature development with immediate feedback loops. It can also power production-ready AI assistants for near real-time applications. Sonnet 4 is a drop-in replacement from Claude Sonnet 3.7. In multi-agent systems, Sonnet 4 performs well as a task-specific subagent - handling responsibilities like targeted code reviews, search and retrieval, or isolated feature development within a broader pipeline. You can also use Sonnet 4 to manage continuous integration and delivery (CI/CD) pipelines, perform bug triage, or integrate APIs, all while maintaining high throughput and developer-aligned output."
+    },
+    {
+      "status" : "succeeded",
+      "defaults" : {
+        "custom_fields" : {
+          "configuration" : {
+            "thinking" : {
+              "type" : "enabled",
+              "budget_tokens" : 16000
+            }
+          }
+        },
+        "max_tokens" : 64000
+      },
+      "reference" : "anthropic.claude-sonnet-4-20250514-v1:0-with-thinking",
+      "updated_at" : 1747882800000,
+      "icon_url" : "https://chat.lab.epam.com/themes/anthropic.svg",
+      "owner" : "organization-owner",
+      "object" : "model",
+      "max_retry_attempts" : 5,
+      "input_attachment_types" : [
+        "image/*"
+      ],
+      "capabilities" : {
+        "embeddings" : false,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : true
+      },
+      "id" : "anthropic.claude-sonnet-4-20250514-v1:0-with-thinking",
+      "description_keywords" : [
+        "Text Generation",
+        "Image Recognition",
+        "AWS",
+        "Functions",
+        "Development",
+        "Reasoning"
+      ],
+      "lifecycle_status" : "generally-available",
+      "model" : "anthropic.claude-sonnet-4-20250514-v1:0-with-thinking",
+      "pricing" : {
+        "prompt" : "0.000003",
+        "completion" : "0.000015",
+        "unit" : "token"
+      },
+      "display_name" : "Anthropic Claude Sonnet 4",
+      "display_version" : "20250514-v1:0 (with Thinking)",
+      "created_at" : 1747882800000,
+      "features" : {
+        "temperature" : true,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : true,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : true,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      },
+      "limits" : {
+        "max_total_tokens" : 200000
+      },
+      "description" : "Claude Sonnet 4 complements Opus 4 by balancing performance, responsiveness, and cost, making it well-suited for high-volume production workloads. It's optimized for everyday development tasks with enhanced performance, such as powering code reviews, implementing bug fixes, and new feature development with immediate feedback loops. It can also power production-ready AI assistants for near real-time applications. Sonnet 4 is a drop-in replacement from Claude Sonnet 3.7. In multi-agent systems, Sonnet 4 performs well as a task-specific subagent - handling responsibilities like targeted code reviews, search and retrieval, or isolated feature development within a broader pipeline. You can also use Sonnet 4 to manage continuous integration and delivery (CI/CD) pipelines, perform bug triage, or integrate APIs, all while maintaining high throughput and developer-aligned output."
+    },
+    {
+      "status" : "succeeded",
+      "defaults" : {
+        "max_tokens" : 32000
+      },
+      "reference" : "anthropic.claude-opus-4-20250514-v1:0",
+      "updated_at" : 1747882800000,
+      "icon_url" : "https://chat.lab.epam.com/themes/anthropic.svg",
+      "owner" : "organization-owner",
+      "object" : "model",
+      "max_retry_attempts" : 5,
+      "input_attachment_types" : [
+        "image/*"
+      ],
+      "capabilities" : {
+        "embeddings" : false,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : true
+      },
+      "id" : "anthropic.claude-opus-4-20250514-v1:0",
+      "description_keywords" : [
+        "Text Generation",
+        "Image Recognition",
+        "AWS",
+        "Functions",
+        "Development",
+        "Reasoning"
+      ],
+      "lifecycle_status" : "generally-available",
+      "model" : "anthropic.claude-opus-4-20250514-v1:0",
+      "pricing" : {
+        "prompt" : "0.000015",
+        "completion" : "0.000075",
+        "unit" : "token"
+      },
+      "display_name" : "Anthropic Claude Opus 4",
+      "display_version" : "20250514-v1:0",
+      "created_at" : 1747882800000,
+      "features" : {
+        "temperature" : true,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : true,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : true,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      },
+      "limits" : {
+        "max_total_tokens" : 200000
+      },
+      "description" : "Claude Opus 4 is the most advanced model to date from Anthropic, designed for building sophisticated AI agents that can reason, plan, and execute complex tasks with minimal oversight. Anthropic benchmarks show it is the best coding model available on the market today. It excels in software development scenarios where extended context, deep reasoning, and adaptive execution are critical. Developers can use Opus 4 to write and refactor code across entire projects, manage full-stack architectures, or design agentic systems that break down high-level goals into executable steps. It demonstrates strong performance on coding and agent-focused benchmarks like SWE-bench and TAU-bench, making it a natural choice for building agents that handle multistep development workflows. For example, Opus 4 can analyze technical documentation, plan a software implementation, write the required code, and iteratively refine it�while tracking requirements and architectural context throughout the process."
+    },
+    {
+      "status" : "succeeded",
+      "defaults" : {
+        "custom_fields" : {
+          "configuration" : {
+            "thinking" : {
+              "type" : "enabled",
+              "budget_tokens" : 16000
+            }
+          }
+        },
+        "max_tokens" : 32000
+      },
+      "reference" : "anthropic.claude-opus-4-20250514-v1:0-with-thinking",
+      "updated_at" : 1747882800000,
+      "icon_url" : "https://chat.lab.epam.com/themes/anthropic.svg",
+      "owner" : "organization-owner",
+      "object" : "model",
+      "max_retry_attempts" : 5,
+      "input_attachment_types" : [
+        "image/*"
+      ],
+      "capabilities" : {
+        "embeddings" : false,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : true
+      },
+      "id" : "anthropic.claude-opus-4-20250514-v1:0-with-thinking",
+      "description_keywords" : [
+        "Text Generation",
+        "Image Recognition",
+        "AWS",
+        "Functions",
+        "Development",
+        "Reasoning"
+      ],
+      "lifecycle_status" : "generally-available",
+      "model" : "anthropic.claude-opus-4-20250514-v1:0-with-thinking",
+      "pricing" : {
+        "prompt" : "0.000015",
+        "completion" : "0.000075",
+        "unit" : "token"
+      },
+      "display_name" : "Anthropic Claude Opus 4",
+      "display_version" : "20250514-v1:0 (with Thinking)",
+      "created_at" : 1747882800000,
+      "features" : {
+        "temperature" : true,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : true,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : true,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      },
+      "limits" : {
+        "max_total_tokens" : 200000
+      },
+      "description" : "Claude Opus 4 is the most advanced model to date from Anthropic, designed for building sophisticated AI agents that can reason, plan, and execute complex tasks with minimal oversight. Anthropic benchmarks show it is the best coding model available on the market today. It excels in software development scenarios where extended context, deep reasoning, and adaptive execution are critical. Developers can use Opus 4 to write and refactor code across entire projects, manage full-stack architectures, or design agentic systems that break down high-level goals into executable steps. It demonstrates strong performance on coding and agent-focused benchmarks like SWE-bench and TAU-bench, making it a natural choice for building agents that handle multistep development workflows. For example, Opus 4 can analyze technical documentation, plan a software implementation, write the required code, and iteratively refine it�while tracking requirements and architectural context throughout the process."
+    },
+    {
+      "status" : "succeeded",
+      "defaults" : {
+        "max_tokens" : 32000
+      },
+      "reference" : "anthropic.claude-opus-4-1-20250805-v1:0",
+      "updated_at" : 1754535600000,
+      "icon_url" : "https://chat.lab.epam.com/themes/anthropic.svg",
+      "owner" : "organization-owner",
+      "object" : "model",
+      "max_retry_attempts" : 5,
+      "input_attachment_types" : [
+        "image/*"
+      ],
+      "capabilities" : {
+        "embeddings" : false,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : true
+      },
+      "id" : "anthropic.claude-opus-4-1-20250805-v1:0",
+      "description_keywords" : [
+        "Text Generation",
+        "Image Recognition",
+        "AWS",
+        "Functions",
+        "Development",
+        "Reasoning"
+      ],
+      "lifecycle_status" : "generally-available",
+      "model" : "anthropic.claude-opus-4-1-20250805-v1:0",
+      "pricing" : {
+        "prompt" : "0.000015",
+        "completion" : "0.000075",
+        "unit" : "token"
+      },
+      "display_name" : "Anthropic Claude Opus 4.1",
+      "display_version" : "20250805-v1:0",
+      "created_at" : 1754535600000,
+      "features" : {
+        "temperature" : true,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : true,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : true,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      },
+      "limits" : {
+        "max_total_tokens" : 200000
+      },
+      "description" : "Claude Opus 4.1 is Anthropic’s most intelligent model and an industry leader for coding and agent capabilities, especially agentic search. It excels for customers needing frontier intelligence: Advanced coding: Independently plan and execute complex development tasks end-to-end. It adapts to your style, thoughtfully plans and pivots, and maintains high code quality throughout. Long-horizon tasks and complex problem solving (virtual collaborator): Unlock new use cases involving long-horizon tasks that require memory, sustained reasoning, and long chains of actions. AI agents: Enable agents to tackle complex, multi-step tasks that require peak accuracy. Agentic search and research: Connect to multiple data sources to synthesize comprehensive insights across repositories. Content creation: Create human-quality content with natural prose. Produce long-form creative content, technical documentation, marketing copy, and frontend design mockups. Memory and context management: Incorporates memory capabilities that allow it to effectively summarize and reference previous interactions."
+    },
+    {
+      "status" : "succeeded",
+      "defaults" : {
+        "custom_fields" : {
+          "configuration" : {
+            "thinking" : {
+              "type" : "enabled",
+              "budget_tokens" : 16000
+            }
+          }
+        },
+        "max_tokens" : 32000
+      },
+      "reference" : "anthropic.claude-opus-4-1-20250805-v1:0-with-thinking",
+      "updated_at" : 1754535600000,
+      "icon_url" : "https://chat.lab.epam.com/themes/anthropic.svg",
+      "owner" : "organization-owner",
+      "object" : "model",
+      "max_retry_attempts" : 5,
+      "input_attachment_types" : [
+        "image/*"
+      ],
+      "capabilities" : {
+        "embeddings" : false,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : true
+      },
+      "id" : "anthropic.claude-opus-4-1-20250805-v1:0-with-thinking",
+      "description_keywords" : [
+        "Text Generation",
+        "Image Recognition",
+        "AWS",
+        "Functions",
+        "Development",
+        "Reasoning"
+      ],
+      "lifecycle_status" : "generally-available",
+      "model" : "anthropic.claude-opus-4-1-20250805-v1:0-with-thinking",
+      "pricing" : {
+        "prompt" : "0.000015",
+        "completion" : "0.000075",
+        "unit" : "token"
+      },
+      "display_name" : "Anthropic Claude Opus 4.1",
+      "display_version" : "20250805-v1:0 (with Thinking)",
+      "created_at" : 1754535600000,
+      "features" : {
+        "temperature" : true,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : true,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : true,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      },
+      "limits" : {
+        "max_total_tokens" : 200000
+      },
+      "description" : "Claude Opus 4.1 is Anthropic’s most intelligent model and an industry leader for coding and agent capabilities, especially agentic search. It excels for customers needing frontier intelligence: Advanced coding: Independently plan and execute complex development tasks end-to-end. It adapts to your style, thoughtfully plans and pivots, and maintains high code quality throughout. Long-horizon tasks and complex problem solving (virtual collaborator): Unlock new use cases involving long-horizon tasks that require memory, sustained reasoning, and long chains of actions. AI agents: Enable agents to tackle complex, multi-step tasks that require peak accuracy. Agentic search and research: Connect to multiple data sources to synthesize comprehensive insights across repositories. Content creation: Create human-quality content with natural prose. Produce long-form creative content, technical documentation, marketing copy, and frontend design mockups. Memory and context management: Incorporates memory capabilities that allow it to effectively summarize and reference previous interactions."
+    },
+    {
+      "status" : "succeeded",
+      "defaults" : {
+        "max_tokens" : 200000
+      },
+      "reference" : "anthropic.claude-sonnet-4-5-20250929-v1:0",
+      "updated_at" : 1759287600000,
+      "icon_url" : "https://chat.lab.epam.com/themes/anthropic.svg",
+      "owner" : "organization-owner",
+      "object" : "model",
+      "max_retry_attempts" : 5,
+      "input_attachment_types" : [
+        "image/*"
+      ],
+      "capabilities" : {
+        "embeddings" : false,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : true
+      },
+      "id" : "anthropic.claude-sonnet-4-5-20250929-v1:0",
+      "description_keywords" : [
+        "Text Generation",
+        "Image Recognition",
+        "AWS",
+        "Functions",
+        "Development",
+        "Reasoning"
+      ],
+      "lifecycle_status" : "generally-available",
+      "model" : "anthropic.claude-sonnet-4-5-20250929-v1:0",
+      "pricing" : {
+        "prompt" : "0.000003",
+        "completion" : "0.000015",
+        "unit" : "token"
+      },
+      "display_name" : "Anthropic Claude Sonnet 4.5",
+      "display_version" : "20250929-v1:0",
+      "created_at" : 1759114800000,
+      "features" : {
+        "temperature" : true,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : true,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : true,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      },
+      "limits" : {
+        "max_total_tokens" : 200000
+      },
+      "description" : "Claude Sonnet 4.5 is our most capable model to date for building real-world agents and handling complex, long-horizon tasks–balancing the right speed and cost for high-volume use cases: Long-running agents: Power production-ready assistants for multi-step, real-time applications—from customer support automation to complex operational workflows that require peak accuracy, intelligence, and speed. Coding: Handle everyday development tasks with enhanced performance––or plan and execute complex software projects spanning hours or days––with the ability to save, maintain, and reference information across multiple sessions. Cybersecurity: Deploy agents that autonomously patch vulnerabilities before exploitation––shifting from reactive detection to proactive defense. Financial analysis: Conduct entry-level financial analysis, deliver advanced predictive analysis, or preemptively develop intelligent risk management strategies that leverage best-in-class domain knowledge. Computer use: Claude Sonnet 4.5 is our most accurate model for computer use, enabling developers to direct Claude to use computers the way people do. Research: Perform focused analysis across multiple data sources, turning expert analysis into final deliverables. Ideal for complex problem solving, rapid business intelligence, and real-time decision support."
+    },
+    {
+      "status" : "succeeded",
+      "defaults" : {
+        "custom_fields" : {
+          "configuration" : {
+            "thinking" : {
+              "type" : "enabled",
+              "budget_tokens" : 16000
+            }
+          }
+        },
+        "max_tokens" : 200000
+      },
+      "reference" : "anthropic.claude-sonnet-4-5-20250929-v1:0-with-thinking",
+      "updated_at" : 1759287600000,
+      "icon_url" : "https://chat.lab.epam.com/themes/anthropic.svg",
+      "owner" : "organization-owner",
+      "object" : "model",
+      "max_retry_attempts" : 5,
+      "input_attachment_types" : [
+        "image/*"
+      ],
+      "capabilities" : {
+        "embeddings" : false,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : true
+      },
+      "id" : "anthropic.claude-sonnet-4-5-20250929-v1:0-with-thinking",
+      "description_keywords" : [
+        "Text Generation",
+        "Image Recognition",
+        "AWS",
+        "Functions",
+        "Development",
+        "Reasoning"
+      ],
+      "lifecycle_status" : "generally-available",
+      "model" : "anthropic.claude-sonnet-4-5-20250929-v1:0-with-thinking",
+      "pricing" : {
+        "prompt" : "0.000003",
+        "completion" : "0.000015",
+        "unit" : "token"
+      },
+      "display_name" : "Anthropic Claude Sonnet 4.5",
+      "display_version" : "20250929-v1:0 (with Thinking)",
+      "created_at" : 1759114800000,
+      "features" : {
+        "temperature" : true,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : true,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : true,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      },
+      "limits" : {
+        "max_total_tokens" : 200000
+      },
+      "description" : "Claude Sonnet 4.5 is our most capable model to date for building real-world agents and handling complex, long-horizon tasks–balancing the right speed and cost for high-volume use cases: Long-running agents: Power production-ready assistants for multi-step, real-time applications—from customer support automation to complex operational workflows that require peak accuracy, intelligence, and speed. Coding: Handle everyday development tasks with enhanced performance––or plan and execute complex software projects spanning hours or days––with the ability to save, maintain, and reference information across multiple sessions. Cybersecurity: Deploy agents that autonomously patch vulnerabilities before exploitation––shifting from reactive detection to proactive defense. Financial analysis: Conduct entry-level financial analysis, deliver advanced predictive analysis, or preemptively develop intelligent risk management strategies that leverage best-in-class domain knowledge. Computer use: Claude Sonnet 4.5 is our most accurate model for computer use, enabling developers to direct Claude to use computers the way people do. Research: Perform focused analysis across multiple data sources, turning expert analysis into final deliverables. Ideal for complex problem solving, rapid business intelligence, and real-time decision support."
+    },
+    {
+      "status" : "succeeded",
+      "defaults" : {
+        "max_tokens" : 10000
+      },
+      "reference" : "amazon.nova-pro-v1",
+      "updated_at" : 1733184000000,
+      "icon_url" : "https://chat.lab.epam.com/themes/awc.svg",
+      "owner" : "organization-owner",
+      "object" : "model",
+      "max_retry_attempts" : 5,
+      "input_attachment_types" : [
+        "*/*"
+      ],
+      "capabilities" : {
+        "embeddings" : false,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : true
+      },
+      "id" : "amazon.nova-pro-v1",
+      "description_keywords" : [
+        "Text Generation",
+        "Image Recognition",
+        "Functions",
+        "AWS"
+      ],
+      "lifecycle_status" : "generally-available",
+      "model" : "amazon.nova-pro-v1",
+      "pricing" : {
+        "prompt" : "0.0000008",
+        "completion" : "0.0000032",
+        "unit" : "token"
+      },
+      "display_name" : "Amazon Nova Pro",
+      "display_version" : "V1",
+      "created_at" : 1733184000000,
+      "features" : {
+        "temperature" : true,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : true,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : true,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      },
+      "limits" : {
+        "max_total_tokens" : 300000
+      },
+      "description" : "Amazon Nova Pro is a highly capable multimodal model with the best combination of accuracy, speed, and cost for a wide range of tasks. The capabilities of Amazon Nova Pro, coupled with its industry-leading speed and cost efficiency, makes it a compelling model for almost any task, including Q&A, mathematical reasoning, software development, and AI agents that can execute multistep workflows. In addition to state-of-the-art accuracy on text and visual intelligence benchmarks, Amazon Nova Pro excels at instruction following and agentic workflows as measured by Comprehensive RAG Benchmark (CRAG), the Berkeley Function Calling Leaderboard, and Mind2Web. Current deployment supports only image and text file attachments."
+    },
+    {
+      "status" : "succeeded",
+      "defaults" : {
+        "max_tokens" : 10000
+      },
+      "reference" : "amazon.nova-lite-v1",
+      "updated_at" : 1733184000000,
+      "icon_url" : "https://chat.lab.epam.com/themes/awc.svg",
+      "owner" : "organization-owner",
+      "object" : "model",
+      "max_retry_attempts" : 5,
+      "input_attachment_types" : [
+        "*/*"
+      ],
+      "capabilities" : {
+        "embeddings" : false,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : true
+      },
+      "id" : "amazon.nova-lite-v1",
+      "description_keywords" : [
+        "Text Generation",
+        "Image Recognition",
+        "Functions",
+        "AWS"
+      ],
+      "lifecycle_status" : "generally-available",
+      "model" : "amazon.nova-lite-v1",
+      "pricing" : {
+        "prompt" : "0.00000006",
+        "completion" : "0.00000024",
+        "unit" : "token"
+      },
+      "display_name" : "Amazon Nova Lite",
+      "display_version" : "V1",
+      "created_at" : 1733184000000,
+      "features" : {
+        "temperature" : true,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : true,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : true,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      },
+      "limits" : {
+        "max_total_tokens" : 300000
+      },
+      "description" : "Amazon Nova Lite is a very low-cost multimodal model that is lightning. The accuracy of Amazon Nova Lite across a breadth of tasks, coupled with its lightning-fast speed, makes it suitable for a wide range of interactive and high-volume applications where cost is a key consideration. Current deployment supports only image and text file attachments."
+    },
+    {
+      "status" : "succeeded",
+      "defaults" : {
+        "max_tokens" : 10000
+      },
+      "reference" : "amazon.nova-micro-v1",
+      "updated_at" : 1733184000000,
+      "icon_url" : "https://chat.lab.epam.com/themes/awc.svg",
+      "owner" : "organization-owner",
+      "object" : "model",
+      "max_retry_attempts" : 5,
+      "capabilities" : {
+        "embeddings" : false,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : true
+      },
+      "id" : "amazon.nova-micro-v1",
+      "description_keywords" : [
+        "Text Generation",
+        "Image Recognition",
+        "Functions",
+        "AWS"
+      ],
+      "lifecycle_status" : "generally-available",
+      "model" : "amazon.nova-micro-v1",
+      "pricing" : {
+        "prompt" : "0.000000035",
+        "completion" : "0.00000014",
+        "unit" : "token"
+      },
+      "display_name" : "Amazon Nova Micro",
+      "display_version" : "V1",
+      "created_at" : 1733184000000,
+      "features" : {
+        "temperature" : true,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : true,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : true,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      },
+      "limits" : {
+        "max_total_tokens" : 128000
+      },
+      "description" : "Amazon Nova Micro is a text-only model that delivers the lowest latency responses at very low cost. It is highly performant at language understanding, translation, reasoning, code completion, brainstorming, and mathematical problem-solving. With its generation speed of over 200 tokens per second, Amazon Nova Micro is ideal for applications that require fast responses."
+    },
+    {
+      "status" : "succeeded",
+      "defaults" : {
+
+      },
+      "reference" : "stability.stable-image-core-v1:1",
+      "updated_at" : 1725422400000,
+      "icon_url" : "https://chat.lab.epam.com/themes/Stable-Diffusion.svg",
+      "owner" : "organization-owner",
+      "object" : "model",
+      "max_retry_attempts" : 5,
+      "capabilities" : {
+        "embeddings" : false,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : true
+      },
+      "id" : "stability.stable-image-core-v1:1",
+      "description_keywords" : [
+        "Image Generation",
+        "AWS"
+      ],
+      "lifecycle_status" : "generally-available",
+      "model" : "stability.stable-image-core-v1:1",
+      "pricing" : {
+        "prompt" : "0",
+        "completion" : "0.04",
+        "unit" : "token"
+      },
+      "display_name" : "StabilityAI Stable Image Core",
+      "display_version" : "V1:1",
+      "created_at" : 1725422400000,
+      "features" : {
+        "temperature" : true,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : true,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : false,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      },
+      "limits" : {
+        "max_prompt_tokens" : 350
+      },
+      "description" : "Create and iterate images quickly and affordably with Stable Image Core, the image service that requires no prompt engineering to get high quality images in diverse styles at high speed."
+    },
+    {
+      "status" : "succeeded",
+      "defaults" : {
+
+      },
+      "reference" : "stability.stable-image-ultra-v1:1",
+      "updated_at" : 1725422400000,
+      "icon_url" : "https://chat.lab.epam.com/themes/Stable-Diffusion.svg",
+      "owner" : "organization-owner",
+      "object" : "model",
+      "max_retry_attempts" : 5,
+      "capabilities" : {
+        "embeddings" : false,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : true
+      },
+      "id" : "stability.stable-image-ultra-v1:1",
+      "description_keywords" : [
+        "Image Generation",
+        "AWS"
+      ],
+      "lifecycle_status" : "generally-available",
+      "model" : "stability.stable-image-ultra-v1:1",
+      "pricing" : {
+        "prompt" : "0",
+        "completion" : "0.14",
+        "unit" : "token"
+      },
+      "display_name" : "StabilityAI Stable Image Ultra",
+      "display_version" : "V1:1",
+      "created_at" : 1725422400000,
+      "features" : {
+        "temperature" : true,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : true,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : false,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      },
+      "limits" : {
+        "max_prompt_tokens" : 350
+      },
+      "description" : "Take your visuals to a whole new level with large, photo realistic output. Enable your organization to go from idea to execution faster, extend your existing resources to achieve more, and empower creative thinking at speed and scale by building on SD3."
+    },
+    {
+      "status" : "succeeded",
+      "defaults" : {
+
+      },
+      "reference" : "stability.sd3-5-large-v1:0",
+      "updated_at" : 1725422400000,
+      "icon_url" : "https://chat.lab.epam.com/themes/Stable-Diffusion.svg",
+      "owner" : "organization-owner",
+      "object" : "model",
+      "max_retry_attempts" : 5,
+      "input_attachment_types" : [
+        "image/*"
+      ],
+      "capabilities" : {
+        "embeddings" : false,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : true
+      },
+      "id" : "stability.sd3-5-large-v1:0",
+      "description_keywords" : [
+        "Image Generation",
+        "AWS"
+      ],
+      "lifecycle_status" : "generally-available",
+      "model" : "stability.sd3-5-large-v1:0",
+      "pricing" : {
+        "prompt" : "0",
+        "completion" : "0.08",
+        "unit" : "token"
+      },
+      "display_name" : "StabilityAI Stable Diffusion 3.5 Large",
+      "display_version" : "V1",
+      "created_at" : 1725422400000,
+      "features" : {
+        "temperature" : true,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : true,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : false,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      },
+      "limits" : {
+        "max_prompt_tokens" : 350
+      },
+      "description" : "At 8.1 billion parameters, with superior quality and prompt adherence, Stable Diffusion 3.5 Large is the most powerful model in the Stable Diffusion family. Ideal for professional use cases at 1-megapixel resolution, it is easily deployable at scale and allows users to securely deploy in their own virtual private cloud, ensuring their data remains safe and protected."
+    },
+    {
+      "status" : "succeeded",
+      "defaults" : {
+        "max_tokens" : 32000
+      },
+      "reference" : "deepseek.r1-v1:0",
+      "updated_at" : 1740970800000,
+      "icon_url" : "https://chat.lab.epam.com/themes/deepseek.svg",
+      "owner" : "organization-owner",
+      "object" : "model",
+      "max_retry_attempts" : 5,
+      "capabilities" : {
+        "embeddings" : false,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : true
+      },
+      "id" : "deepseek.r1-v1:0",
+      "description_keywords" : [
+        "Text Generation",
+        "AWS",
+        "Reasoning"
+      ],
+      "lifecycle_status" : "generally-available",
+      "model" : "deepseek.r1-v1:0",
+      "pricing" : {
+        "prompt" : "0.00000135",
+        "completion" : "0.0000054",
+        "unit" : "token"
+      },
+      "display_name" : "DeepSeek R1",
+      "display_version" : "AWS: deepseek.r1-v1:0",
+      "created_at" : 1740970800000,
+      "features" : {
+        "temperature" : true,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : true,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : false,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      },
+      "limits" : {
+        "max_total_tokens" : 128000
+      },
+      "description" : "DeepSeek-R1 provides customers a state-of-the-art reasoning model, optimized for general reasoning tasks, math, science, and code generation. This model is created by DeepSeek and developed through a combination of cold-start data and reinforcement learning. DeepSeek-R1 is a text-only model supporting English and Chinese languages. DeepSeek-R1 has been made available to the research community under MIT license."
+    },
+    {
+      "status" : "succeeded",
+      "defaults" : {
+        "max_tokens" : 200000
+      },
+      "reference" : "anthropic.claude-haiku-4-5-20251001-v1:0",
+      "updated_at" : 1759320000000,
+      "icon_url" : "https://chat.lab.epam.com/themes/anthropic.svg",
+      "owner" : "organization-owner",
+      "object" : "model",
+      "max_retry_attempts" : 5,
+      "input_attachment_types" : [
+        "image/*"
+      ],
+      "capabilities" : {
+        "embeddings" : false,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : true
+      },
+      "id" : "anthropic.claude-haiku-4-5-20251001-v1:0",
+      "description_keywords" : [
+        "Text Generation",
+        "Image Recognition",
+        "AWS",
+        "Functions",
+        "Development",
+        "Reasoning"
+      ],
+      "lifecycle_status" : "generally-available",
+      "model" : "anthropic.claude-haiku-4-5-20251001-v1:0",
+      "pricing" : {
+        "prompt" : "0.0000008",
+        "completion" : "0.000004",
+        "unit" : "token"
+      },
+      "display_name" : "Anthropic Claude Haiku 4.5",
+      "display_version" : "20251001-v1:0",
+      "created_at" : 1728961200000,
+      "features" : {
+        "temperature" : true,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : true,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : true,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      },
+      "limits" : {
+        "max_total_tokens" : 200000
+      },
+      "description" : "Claude Haiku 4.5 delivers near-frontier performance for a wide range of use cases, and stands out as one of the best coding and agent models–with the right speed and cost to power free products and high-volume user experiences. Use cases: Powering free tier user experiences: Claude Haiku 4.5 delivers near-frontier performance at a cost and speed that makes powering free agent products and agentic use cases economically viable at scale. Real-time experiences: Claude Haiku 4.5's speed is ideal for real-time applications like customer service agents and chatbots where response time is critical. Coding sub-agents: Use Claude Haiku 4.5 to power sub-agents, enabling multi-agent systems that tackle complex refactors, migrations, and large feature builds with quality and speed. Financial sub-agents: Use Claude Haiku 4.5 to monitor thousands of data streams—tracking regulatory changes, market signals, and portfolio risks to preemptively adapt compliance and trading systems at previously impossible scales. Research sub-agents: Perform parallel analyses across multiple data sources while maintaining fast response times. Ideal for rapid business intelligence, competitive analysis, and real-time decision support. Business tasks: Claude Haiku 4.5 is capable of producing and editing office files like slides, documents, and spreadsheets. It also better supports strategy and campaign planning, business analysis and brainstorming."
+    },
+    {
+      "status" : "succeeded",
+      "defaults" : {
+        "custom_fields" : {
+          "configuration" : {
+            "thinking" : {
+              "type" : "enabled",
+              "budget_tokens" : 16000
+            }
+          }
+        },
+        "max_tokens" : 200000
+      },
+      "reference" : "anthropic.claude-haiku-4-5-20251001-v1:0-with-thinking",
+      "updated_at" : 1759320000000,
+      "icon_url" : "https://chat.lab.epam.com/themes/anthropic.svg",
+      "owner" : "organization-owner",
+      "object" : "model",
+      "max_retry_attempts" : 5,
+      "input_attachment_types" : [
+        "image/*"
+      ],
+      "capabilities" : {
+        "embeddings" : false,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : true
+      },
+      "id" : "anthropic.claude-haiku-4-5-20251001-v1:0-with-thinking",
+      "description_keywords" : [
+        "Text Generation",
+        "Image Recognition",
+        "AWS",
+        "Functions",
+        "Development",
+        "Reasoning"
+      ],
+      "lifecycle_status" : "generally-available",
+      "model" : "anthropic.claude-haiku-4-5-20251001-v1:0-with-thinking",
+      "pricing" : {
+        "prompt" : "0.0000008",
+        "completion" : "0.000004",
+        "unit" : "token"
+      },
+      "display_name" : "Anthropic Claude Haiku 4.5",
+      "display_version" : "20251001-v1:0 (with Thinking)",
+      "created_at" : 1728961200000,
+      "features" : {
+        "temperature" : true,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : true,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : true,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      },
+      "limits" : {
+        "max_total_tokens" : 200000
+      },
+      "description" : "Claude Haiku 4.5 delivers near-frontier performance for a wide range of use cases, and stands out as one of the best coding and agent models–with the right speed and cost to power free products and high-volume user experiences. Use cases: Powering free tier user experiences: Claude Haiku 4.5 delivers near-frontier performance at a cost and speed that makes powering free agent products and agentic use cases economically viable at scale. Real-time experiences: Claude Haiku 4.5's speed is ideal for real-time applications like customer service agents and chatbots where response time is critical. Coding sub-agents: Use Claude Haiku 4.5 to power sub-agents, enabling multi-agent systems that tackle complex refactors, migrations, and large feature builds with quality and speed. Financial sub-agents: Use Claude Haiku 4.5 to monitor thousands of data streams—tracking regulatory changes, market signals, and portfolio risks to preemptively adapt compliance and trading systems at previously impossible scales. Research sub-agents: Perform parallel analyses across multiple data sources while maintaining fast response times. Ideal for rapid business intelligence, competitive analysis, and real-time decision support. Business tasks: Claude Haiku 4.5 is capable of producing and editing office files like slides, documents, and spreadsheets. It also better supports strategy and campaign planning, business analysis and brainstorming."
+    },
+    {
+      "status" : "succeeded",
+      "defaults" : {
+
+      },
+      "reference" : "meta.llama4-scout-17b-instruct-v1:0",
+      "updated_at" : 1745809200000,
+      "icon_url" : "https://chat.lab.epam.com/themes/llama.svg",
+      "owner" : "organization-owner",
+      "object" : "model",
+      "max_retry_attempts" : 5,
+      "input_attachment_types" : [
+        "image/*"
+      ],
+      "capabilities" : {
+        "embeddings" : false,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : true
+      },
+      "id" : "meta.llama4-scout-17b-instruct-v1:0",
+      "description_keywords" : [
+        "Text Generation",
+        "Image Recognition",
+        "Functions",
+        "AWS"
+      ],
+      "lifecycle_status" : "generally-available",
+      "model" : "meta.llama4-scout-17b-instruct-v1:0",
+      "pricing" : {
+        "prompt" : "0.00000024",
+        "completion" : "0.00000097",
+        "unit" : "token"
+      },
+      "display_name" : "Llama 4",
+      "display_version" : "Meta Llama 4 Scout 17B Instruct",
+      "created_at" : 1745809200000,
+      "features" : {
+        "temperature" : true,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : true,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : true,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      },
+      "limits" : {
+        "max_total_tokens" : 3500000
+      },
+      "description" : "Meta's smaller model, Llama 4 Scout, is a general purpose model with 17 billion active parameters, 16 experts, and 109 billion total parameters that delivers state-of-the-art performance for its class. Scout dramatically increases the supported context length from 128K in Llama 3 to an industry leading 10 million tokens. This opens up a world of possibilities, including multi-document summarization, parsing extensive user activity for personalized tasks, and reasoning over vast codebases. Available in our instance via Amazon Bedrock."
+    },
+    {
+      "status" : "succeeded",
+      "defaults" : {
+
+      },
+      "reference" : "meta.llama4-maverick-17b-instruct-v1:0",
+      "updated_at" : 1745809200000,
+      "icon_url" : "https://chat.lab.epam.com/themes/llama.svg",
+      "owner" : "organization-owner",
+      "object" : "model",
+      "max_retry_attempts" : 5,
+      "input_attachment_types" : [
+        "image/*"
+      ],
+      "capabilities" : {
+        "embeddings" : false,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : true
+      },
+      "id" : "meta.llama4-maverick-17b-instruct-v1:0",
+      "description_keywords" : [
+        "Text Generation",
+        "Image Recognition",
+        "Functions",
+        "AWS"
+      ],
+      "lifecycle_status" : "generally-available",
+      "model" : "meta.llama4-maverick-17b-instruct-v1:0",
+      "pricing" : {
+        "prompt" : "0.00000024",
+        "completion" : "0.00000097",
+        "unit" : "token"
+      },
+      "display_name" : "Llama 4",
+      "display_version" : "Meta Llama 4 Maverick 17B Instruct",
+      "created_at" : 1745809200000,
+      "features" : {
+        "temperature" : true,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : true,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : true,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      },
+      "limits" : {
+        "max_total_tokens" : 1000000
+      },
+      "description" : "Meta's newest models include smaller and larger options to accommodate a range of use cases and developer needs. Llama 4 Maverick offers unparalleled, industry-leading performance in image and text understanding with support for 12 languages, enabling the creation of sophisticated AI applications that bridge language barriers. As Meta's product workhorse model for general assistant and chat use cases, Llama 4 Maverick is great for precise image understanding and creative writing. For developers, it offers state-of-the-art intelligence with high speed, optimized for best response quality on tone, and refusals. Available in our instance via Amazon Bedrock."
+    },
+    {
+      "id" : "rlab-qwq-32b",
+      "description" : "Qwen QwQ is the 32B reasoning model of the Qwen series.",
+      "owner" : "organization-owner",
+      "created_at" : 1741219200000,
+      "defaults" : {
+
+      },
+      "capabilities" : {
+        "embeddings" : false,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : true
+      },
+      "description_keywords" : [
+        "Text Generation",
+        "Self-Hosted",
+        "Reasoning"
+      ],
+      "object" : "model",
+      "display_name" : "Qwen QwQ 32B",
+      "display_version" : "2025-03-05",
+      "updated_at" : 1741219200000,
+      "lifecycle_status" : "generally-available",
+      "reference" : "rlab-qwq-32b",
+      "max_retry_attempts" : 5,
+      "model" : "rlab-qwq-32b",
+      "status" : "succeeded",
+      "features" : {
+        "temperature" : true,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : true,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : false,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      }
+    },
+    {
+      "id" : "rlab-qwen3-32b",
+      "description" : "Qwen3 is the latest generation of large language models in Qwen series, offering a comprehensive suite of dense and mixture-of-experts (MoE) models.\n\nThis model is experimental and may change or become unavailable at any time.",
+      "owner" : "organization-owner",
+      "created_at" : 1745841600000,
+      "defaults" : {
+
+      },
+      "capabilities" : {
+        "embeddings" : false,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : true
+      },
+      "description_keywords" : [
+        "Self-Hosted",
+        "Text Generation",
+        "Reasoning"
+      ],
+      "object" : "model",
+      "display_name" : "Qwen3 32B FP8 (experimental)",
+      "display_version" : "2025-04-28",
+      "updated_at" : 1745841600000,
+      "lifecycle_status" : "generally-available",
+      "reference" : "rlab-qwen3-32b",
+      "max_retry_attempts" : 5,
+      "model" : "rlab-qwen3-32b",
+      "status" : "succeeded",
+      "features" : {
+        "temperature" : true,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : true,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : false,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      }
+    },
+    {
+      "id" : "azure-ai-vision-embeddings",
+      "owner" : "organization-owner",
+      "created_at" : 1672534800,
+      "pricing" : {
+        "prompt" : "0.0009",
+        "unit" : "token"
+      },
+      "defaults" : {
+
+      },
+      "capabilities" : {
+        "embeddings" : true,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : false
+      },
+      "description_keywords" : [
+
+      ],
+      "object" : "model",
+      "display_name" : "Azure AI Vision Embeddings",
+      "updated_at" : 1672534800,
+      "lifecycle_status" : "generally-available",
+      "reference" : "azure-ai-vision-embeddings",
+      "max_retry_attempts" : 5,
+      "model" : "azure-ai-vision-embeddings",
+      "status" : "succeeded",
+      "features" : {
+        "temperature" : true,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : true,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : false,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      }
+    },
+    {
+      "status" : "succeeded",
+      "defaults" : {
+
+      },
+      "reference" : "gemini-2.0-flash-lite",
+      "updated_at" : 1740459600000,
+      "icon_url" : "https://chat.lab.epam.com/themes/Gemini-Pro-Vision.svg",
+      "owner" : "organization-owner",
+      "object" : "model",
+      "max_retry_attempts" : 5,
+      "input_attachment_types" : [
+        "*/*"
+      ],
+      "capabilities" : {
+        "embeddings" : false,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : true
+      },
+      "id" : "gemini-2.0-flash-lite",
+      "description_keywords" : [
+        "Text Generation",
+        "Image Recognition",
+        "Video Recognition",
+        "Continue Supported",
+        "Functions",
+        "GCP"
+      ],
+      "lifecycle_status" : "generally-available",
+      "model" : "gemini-2.0-flash-lite",
+      "pricing" : {
+        "prompt" : "0.000000075",
+        "completion" : "0.0000003",
+        "unit" : "token"
+      },
+      "display_name" : "Google Gemini 2.0 Flash",
+      "display_version" : "Lite",
+      "created_at" : 1740459600000,
+      "features" : {
+        "temperature" : true,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : true,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : true,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      },
+      "limits" : {
+        "max_total_tokens" : 999000,
+        "max_completion_tokens" : 2048
+      },
+      "description" : ""
+    },
+    {
+      "status" : "succeeded",
+      "defaults" : {
+
+      },
+      "reference" : "gemini-2.0-flash",
+      "updated_at" : 1738731600000,
+      "icon_url" : "https://chat.lab.epam.com/themes/Gemini-Pro-Vision.svg",
+      "owner" : "organization-owner",
+      "object" : "model",
+      "max_retry_attempts" : 5,
+      "input_attachment_types" : [
+        "*/*"
+      ],
+      "capabilities" : {
+        "embeddings" : false,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : true
+      },
+      "id" : "gemini-2.0-flash",
+      "description_keywords" : [
+        "Text Generation",
+        "Image Recognition",
+        "Video Recognition",
+        "Continue Supported",
+        "Google Search Grounding",
+        "Functions",
+        "GCP"
+      ],
+      "lifecycle_status" : "generally-available",
+      "model" : "gemini-2.0-flash",
+      "pricing" : {
+        "prompt" : "0.00000015",
+        "completion" : "0.0000006",
+        "unit" : "token"
+      },
+      "display_name" : "Google Gemini 2.0 Flash",
+      "display_version" : "Latest",
+      "created_at" : 1738731600000,
+      "features" : {
+        "temperature" : true,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : true,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : true,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      },
+      "limits" : {
+        "max_total_tokens" : 999000,
+        "max_completion_tokens" : 2048
+      },
+      "description" : ""
+    },
+    {
+      "status" : "succeeded",
+      "defaults" : {
+
+      },
+      "reference" : "gemini-2.0-flash-exp",
+      "updated_at" : 1733893200000,
+      "icon_url" : "https://chat.lab.epam.com/themes/Gemini-Pro-Vision.svg",
+      "owner" : "organization-owner",
+      "object" : "model",
+      "max_retry_attempts" : 5,
+      "input_attachment_types" : [
+        "*/*"
+      ],
+      "capabilities" : {
+        "embeddings" : false,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : true
+      },
+      "id" : "gemini-2.0-flash-exp",
+      "description_keywords" : [
+        "Text Generation",
+        "Image Recognition",
+        "Video Recognition",
+        "Continue Supported",
+        "Google Search Grounding",
+        "Functions",
+        "GCP"
+      ],
+      "lifecycle_status" : "generally-available",
+      "model" : "gemini-2.0-flash-exp",
+      "pricing" : {
+        "prompt" : "0.00000015",
+        "completion" : "0.0000006",
+        "unit" : "token"
+      },
+      "display_name" : "Google Gemini 2.0 Flash",
+      "display_version" : "Experimental",
+      "created_at" : 1733893200000,
+      "features" : {
+        "temperature" : true,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : true,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : true,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      },
+      "limits" : {
+        "max_total_tokens" : 999000,
+        "max_completion_tokens" : 2048
+      },
+      "description" : ""
+    },
+    {
+      "status" : "succeeded",
+      "defaults" : {
+        "tools" : [
+          {
+            "type" : "static_function",
+            "static_function" : {
+              "name" : "google_search",
+              "configuration" : {
+
+              },
+              "description" : "Grounding with Google Search"
+            }
+          }
+        ]
+      },
+      "reference" : "gemini-2.0-flash-exp-google-search",
+      "updated_at" : 1733893200000,
+      "icon_url" : "https://chat.lab.epam.com/themes/Gemini-Pro-Vision.svg",
+      "owner" : "organization-owner",
+      "object" : "model",
+      "max_retry_attempts" : 5,
+      "input_attachment_types" : [
+        "*/*"
+      ],
+      "capabilities" : {
+        "embeddings" : false,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : true
+      },
+      "id" : "gemini-2.0-flash-exp-google-search",
+      "description_keywords" : [
+        "Text Generation",
+        "Image Recognition",
+        "Video Recognition",
+        "Continue Supported",
+        "Google Search Grounding",
+        "Functions",
+        "GCP"
+      ],
+      "lifecycle_status" : "generally-available",
+      "model" : "gemini-2.0-flash-exp-google-search",
+      "pricing" : {
+        "prompt" : "0.00000015",
+        "completion" : "0.0000006",
+        "unit" : "token"
+      },
+      "display_name" : "Google Gemini 2.0 Flash",
+      "display_version" : "Experimental, With Google Search Grounding",
+      "created_at" : 1733893200000,
+      "features" : {
+        "temperature" : true,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : true,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : true,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      },
+      "limits" : {
+        "max_total_tokens" : 999000,
+        "max_completion_tokens" : 2048
+      },
+      "description" : ""
+    },
+    {
+      "status" : "succeeded",
+      "defaults" : {
+        "custom_fields" : {
+          "configuration" : {
+            "thinking" : {
+              "include_thoughts" : true,
+              "thinking_budget" : -1
+            }
+          }
+        }
+      },
+      "reference" : "gemini-2.5-pro",
+      "updated_at" : 1743739200000,
+      "icon_url" : "https://chat.lab.epam.com/themes/Gemini-Pro-Vision.svg",
+      "owner" : "organization-owner",
+      "object" : "model",
+      "max_retry_attempts" : 5,
+      "input_attachment_types" : [
+        "*/*"
+      ],
+      "capabilities" : {
+        "embeddings" : false,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : true
+      },
+      "id" : "gemini-2.5-pro",
+      "description_keywords" : [
+        "Text Generation",
+        "Image Recognition",
+        "Video Recognition",
+        "Google Search Grounding",
+        "Functions",
+        "GCP"
+      ],
+      "lifecycle_status" : "generally-available",
+      "model" : "gemini-2.5-pro",
+      "pricing" : {
+        "prompt" : "0.0000025",
+        "completion" : "0.000015",
+        "unit" : "token"
+      },
+      "display_name" : "Google Gemini 2.5 Pro",
+      "display_version" : "Latest",
+      "created_at" : 1743739200000,
+      "features" : {
+        "temperature" : true,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : true,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : true,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      },
+      "limits" : {
+        "max_total_tokens" : 999000,
+        "max_completion_tokens" : 8192
+      },
+      "description" : ""
+    },
+    {
+      "status" : "succeeded",
+      "defaults" : {
+        "custom_fields" : {
+          "configuration" : {
+            "thinking" : {
+              "include_thoughts" : true,
+              "thinking_budget" : -1
+            }
+          }
+        },
+        "tools" : [
+          {
+            "type" : "static_function",
+            "static_function" : {
+              "name" : "google_search",
+              "configuration" : {
+
+              },
+              "description" : "Grounding with Google Search"
+            }
+          }
+        ]
+      },
+      "reference" : "gemini-2.5-pro-google-search",
+      "updated_at" : 1743739200000,
+      "icon_url" : "https://chat.lab.epam.com/themes/Gemini-Pro-Vision.svg",
+      "owner" : "organization-owner",
+      "object" : "model",
+      "max_retry_attempts" : 5,
+      "input_attachment_types" : [
+        "*/*"
+      ],
+      "capabilities" : {
+        "embeddings" : false,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : true
+      },
+      "id" : "gemini-2.5-pro-google-search",
+      "description_keywords" : [
+        "Text Generation",
+        "Image Recognition",
+        "Video Recognition",
+        "Google Search Grounding",
+        "Functions",
+        "GCP"
+      ],
+      "lifecycle_status" : "generally-available",
+      "model" : "gemini-2.5-pro-google-search",
+      "pricing" : {
+        "prompt" : "0.0000025",
+        "completion" : "0.000015",
+        "unit" : "token"
+      },
+      "display_name" : "Google Gemini 2.5 Pro",
+      "display_version" : "Latest, With Google Search Grounding",
+      "created_at" : 1743739200000,
+      "features" : {
+        "temperature" : true,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : true,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : true,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      },
+      "limits" : {
+        "max_total_tokens" : 999000,
+        "max_completion_tokens" : 8192
+      },
+      "description" : ""
+    },
+    {
+      "status" : "succeeded",
+      "defaults" : {
+        "custom_fields" : {
+          "configuration" : {
+            "thinking" : {
+              "include_thoughts" : true,
+              "thinking_budget" : -1
+            }
+          }
+        }
+      },
+      "reference" : "gemini-2.5-flash",
+      "updated_at" : 1743739200000,
+      "icon_url" : "https://chat.lab.epam.com/themes/Gemini-Pro-Vision.svg",
+      "owner" : "organization-owner",
+      "object" : "model",
+      "max_retry_attempts" : 5,
+      "input_attachment_types" : [
+        "*/*"
+      ],
+      "capabilities" : {
+        "embeddings" : false,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : true
+      },
+      "id" : "gemini-2.5-flash",
+      "description_keywords" : [
+        "Text Generation",
+        "Image Recognition",
+        "Video Recognition",
+        "Google Search Grounding",
+        "Functions",
+        "GCP"
+      ],
+      "lifecycle_status" : "generally-available",
+      "model" : "gemini-2.5-flash",
+      "pricing" : {
+        "prompt" : "0.0000003",
+        "completion" : "0.0000025",
+        "unit" : "token"
+      },
+      "display_name" : "Google Gemini 2.5 Flash",
+      "display_version" : "Latest",
+      "created_at" : 1743739200000,
+      "features" : {
+        "temperature" : true,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : true,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : true,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      },
+      "limits" : {
+        "max_total_tokens" : 999000,
+        "max_completion_tokens" : 8192
+      },
+      "description" : ""
+    },
+    {
+      "status" : "succeeded",
+      "defaults" : {
+
+      },
+      "reference" : "gemini-2.5-flash-lite",
+      "updated_at" : 1754535600000,
+      "icon_url" : "https://chat.lab.epam.com/themes/Gemini-Pro-Vision.svg",
+      "owner" : "organization-owner",
+      "object" : "model",
+      "max_retry_attempts" : 5,
+      "input_attachment_types" : [
+        "*/*"
+      ],
+      "capabilities" : {
+        "embeddings" : false,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : true
+      },
+      "id" : "gemini-2.5-flash-lite",
+      "description_keywords" : [
+        "Text Generation",
+        "Image Recognition",
+        "Video Recognition",
+        "GCP"
+      ],
+      "lifecycle_status" : "generally-available",
+      "model" : "gemini-2.5-flash-lite",
+      "pricing" : {
+        "prompt" : "0.0000001",
+        "completion" : "0.0000004",
+        "unit" : "token"
+      },
+      "display_name" : "Google Gemini 2.5 Flash Lite",
+      "display_version" : "Latest",
+      "created_at" : 1754535600000,
+      "features" : {
+        "temperature" : true,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : true,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : false,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      },
+      "limits" : {
+        "max_total_tokens" : 999000,
+        "max_completion_tokens" : 8192
+      },
+      "description" : ""
+    },
+    {
+      "id" : "imagegeneration@005",
+      "description" : "Google Imagen 005 is a text-to-image diffusion technology developed by Google. It is capable of delivering photorealistic outputs that are aligned and consistent with the users prompt.\n\nImagen can generate more lifelike images by using the natural distribution of its training data, instead of adopting a pre-programmed style. It is integrated with SynthID, a toolkit for watermarking and identifying AI-generated content. Imagen also has image editing capabilities like 'inpainting' and 'outpainting', which allow users to generate new content directly into the original image or extend the original image beyond its borders. This technology is available in Google Cloud’s Vertex AI, Gemini, Search Generative Experience, and a Google Labs experiment called ImageFX",
+      "lifecycle_status" : "generally-available",
+      "owner" : "organization-owner",
+      "created_at" : 1702443600000,
+      "pricing" : {
+        "prompt" : "0",
+        "completion" : "0.02",
+        "unit" : "token"
+      },
+      "defaults" : {
+
+      },
+      "capabilities" : {
+        "embeddings" : false,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : true
+      },
+      "icon_url" : "https://chat.lab.epam.com/themes/Imagen.svg",
+      "object" : "model",
+      "display_name" : "Google Imagen",
+      "display_version" : "005",
+      "updated_at" : 1702443600000,
+      "description_keywords" : [
+        "Image Generation",
+        "GCP"
+      ],
+      "reference" : "imagegeneration@005",
+      "max_retry_attempts" : 5,
+      "model" : "imagegeneration@005",
+      "status" : "succeeded",
+      "features" : {
+        "temperature" : true,
+        "tokenize" : false,
+        "system_prompt" : false,
+        "addons" : true,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : false,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      }
+    },
+    {
+      "id" : "text-embedding-005",
+      "limits" : {
+        "max_prompt_tokens" : 2048
+      },
+      "owner" : "organization-owner",
+      "created_at" : 1672534800,
+      "pricing" : {
+        "prompt" : "0.000000025347",
+        "unit" : "token"
+      },
+      "defaults" : {
+
+      },
+      "capabilities" : {
+        "embeddings" : true,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : false
+      },
+      "description_keywords" : [
+
+      ],
+      "object" : "model",
+      "display_name" : "Google text-embedding-005",
+      "updated_at" : 1672534800,
+      "lifecycle_status" : "generally-available",
+      "reference" : "text-embedding-005",
+      "max_retry_attempts" : 5,
+      "model" : "text-embedding-005",
+      "status" : "succeeded",
+      "features" : {
+        "temperature" : true,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : true,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : false,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      }
+    },
+    {
+      "status" : "succeeded",
+      "defaults" : {
+        "max_tokens" : 8000
+      },
+      "reference" : "claude-3-5-haiku@20241022",
+      "updated_at" : 1729638000000,
+      "icon_url" : "https://chat.lab.epam.com/themes/anthropic.svg",
+      "owner" : "organization-owner",
+      "object" : "model",
+      "max_retry_attempts" : 5,
+      "capabilities" : {
+        "embeddings" : false,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : true
+      },
+      "id" : "claude-3-5-haiku@20241022",
+      "description_keywords" : [
+        "Text Generation",
+        "Continue Supported",
+        "Functions",
+        "GCP"
+      ],
+      "lifecycle_status" : "generally-available",
+      "model" : "claude-3-5-haiku@20241022",
+      "pricing" : {
+        "prompt" : "0.00000025",
+        "completion" : "0.00000125",
+        "unit" : "token"
+      },
+      "display_name" : "Anthropic Claude (VertexAI)",
+      "display_version" : "3.5 Haiku",
+      "created_at" : 1729638000000,
+      "features" : {
+        "temperature" : true,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : true,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : true,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      },
+      "limits" : {
+        "max_prompt_tokens" : 200000
+      },
+      "description" : "The new Claude 3.5 Haiku combines rapid response times with improved reasoning capabilities, making it ideal for tasks that require both speed and intelligence. Claude 3.5 Haiku improves on its predecessor and matches the performance of Claude 3 Opus (previously Claude’s largest model). Claude 3.5 Haiku can help with use cases such as fast and accurate code suggestions, highly interactive chatbots that need rapid response times for customer service, e-commerce solutions, and educational platforms."
+    },
+    {
+      "status" : "succeeded",
+      "defaults" : {
+        "max_tokens" : 8000
+      },
+      "reference" : "claude-3-5-sonnet-v2@latest",
+      "updated_at" : 1729638000000,
+      "icon_url" : "https://chat.lab.epam.com/themes/anthropic.svg",
+      "owner" : "organization-owner",
+      "object" : "model",
+      "max_retry_attempts" : 5,
+      "input_attachment_types" : [
+        "*/*"
+      ],
+      "capabilities" : {
+        "embeddings" : false,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : true
+      },
+      "id" : "claude-3-5-sonnet-v2@latest",
+      "description_keywords" : [
+        "Text Generation",
+        "Image Recognition",
+        "Continue Supported",
+        "Functions",
+        "GCP"
+      ],
+      "lifecycle_status" : "generally-available",
+      "model" : "claude-3-5-sonnet-v2@latest",
+      "pricing" : {
+        "prompt" : "0.00000300",
+        "completion" : "0.00001500",
+        "unit" : "token"
+      },
+      "display_name" : "Anthropic Claude (VertexAI)",
+      "display_version" : "3.5 Sonnet-latest",
+      "created_at" : 1729638000000,
+      "features" : {
+        "temperature" : true,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : true,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : true,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      },
+      "limits" : {
+        "max_prompt_tokens" : 200000
+      },
+      "description" : "Anthropic's Claude 3.5 Sonnet is a significant advancement in the field of generative AI and large language models (LLMs).\n\nIt is known for its unprecedented intelligence, enhanced speed, and advanced capabilities across various domains. The model sets a new standard for what AI can achieve, with sophisticated reasoning and coding abilities, a commitment to safety, and a focus on user-driven development"
+    },
+    {
+      "status" : "succeeded",
+      "defaults" : {
+        "max_tokens" : 8000
+      },
+      "reference" : "claude-3-5-sonnet@20240620",
+      "updated_at" : 1718924400000,
+      "icon_url" : "https://chat.lab.epam.com/themes/anthropic.svg",
+      "owner" : "organization-owner",
+      "object" : "model",
+      "max_retry_attempts" : 5,
+      "input_attachment_types" : [
+        "image/*"
+      ],
+      "capabilities" : {
+        "embeddings" : false,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : true
+      },
+      "id" : "claude-3-5-sonnet@20240620",
+      "description_keywords" : [
+        "Text Generation",
+        "Image Recognition",
+        "Continue Supported",
+        "Functions",
+        "GCP"
+      ],
+      "lifecycle_status" : "generally-available",
+      "model" : "claude-3-5-sonnet@20240620",
+      "pricing" : {
+        "prompt" : "0.00000300",
+        "completion" : "0.00001500",
+        "unit" : "token"
+      },
+      "display_name" : "Anthropic Claude (VertexAI)",
+      "display_version" : "3.5 Sonnet-v1",
+      "created_at" : 1718924400000,
+      "features" : {
+        "temperature" : true,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : true,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : true,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      },
+      "limits" : {
+        "max_prompt_tokens" : 200000
+      },
+      "description" : "Anthropic's Claude 3.5 Sonnet is a significant advancement in the field of generative AI and large language models (LLMs).\n\nIt is known for its unprecedented intelligence, enhanced speed, and advanced capabilities across various domains. The model sets a new standard for what AI can achieve, with sophisticated reasoning and coding abilities, a commitment to safety, and a focus on user-driven development"
+    },
+    {
+      "status" : "succeeded",
+      "defaults" : {
+        "max_tokens" : 8000
+      },
+      "reference" : "claude-3-5-sonnet-v2@20241022",
+      "updated_at" : 1729638000000,
+      "icon_url" : "https://chat.lab.epam.com/themes/anthropic.svg",
+      "owner" : "organization-owner",
+      "object" : "model",
+      "max_retry_attempts" : 5,
+      "input_attachment_types" : [
+        "*/*"
+      ],
+      "capabilities" : {
+        "embeddings" : false,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : true
+      },
+      "id" : "claude-3-5-sonnet-v2@20241022",
+      "description_keywords" : [
+        "Text Generation",
+        "Image Recognition",
+        "Continue Supported",
+        "Functions",
+        "GCP"
+      ],
+      "lifecycle_status" : "generally-available",
+      "model" : "claude-3-5-sonnet-v2@20241022",
+      "pricing" : {
+        "prompt" : "0.00000300",
+        "completion" : "0.00001500",
+        "unit" : "token"
+      },
+      "display_name" : "Anthropic Claude (VertexAI)",
+      "display_version" : "3.5 Sonnet-v2",
+      "created_at" : 1729638000000,
+      "features" : {
+        "temperature" : true,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : true,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : true,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      },
+      "limits" : {
+        "max_prompt_tokens" : 200000
+      },
+      "description" : "Anthropic's Claude 3.5 Sonnet is a significant advancement in the field of generative AI and large language models (LLMs).\n\nIt is known for its unprecedented intelligence, enhanced speed, and advanced capabilities across various domains. The model sets a new standard for what AI can achieve, with sophisticated reasoning and coding abilities, a commitment to safety, and a focus on user-driven development"
+    },
+    {
+      "status" : "succeeded",
+      "defaults" : {
+        "max_tokens" : 64000
+      },
+      "reference" : "claude-3-7-sonnet@20250219",
+      "updated_at" : 1740009600000,
+      "icon_url" : "https://chat.lab.epam.com/themes/anthropic.svg",
+      "owner" : "organization-owner",
+      "object" : "model",
+      "max_retry_attempts" : 5,
+      "input_attachment_types" : [
+        "*/*"
+      ],
+      "capabilities" : {
+        "embeddings" : false,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : true
+      },
+      "id" : "claude-3-7-sonnet@20250219",
+      "description_keywords" : [
+        "Text Generation",
+        "Image Recognition",
+        "Continue Supported",
+        "Functions",
+        "GCP"
+      ],
+      "lifecycle_status" : "generally-available",
+      "model" : "claude-3-7-sonnet@20250219",
+      "pricing" : {
+        "prompt" : "0.000003",
+        "completion" : "0.000015",
+        "unit" : "token"
+      },
+      "display_name" : "Anthropic Claude (VertexAI)",
+      "display_version" : "3.7 Sonnet",
+      "created_at" : 1740009600000,
+      "features" : {
+        "temperature" : true,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : true,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : true,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      },
+      "limits" : {
+        "max_total_tokens" : 200000,
+        "max_completion_tokens" : 64000
+      },
+      "description" : "Claude 3.7 Sonnet is Anthropic's most intelligent model to date and the first Claude model to offer extended thinking—the ability to solve complex problems with careful, step-by-step reasoning. Anthropic is the first AI lab to introduce a single model where users can balance speed and quality by choosing between standard thinking for near-instant responses or extended thinking for advanced reasoning."
+    },
+    {
+      "status" : "succeeded",
+      "defaults" : {
+        "max_tokens" : 64000
+      },
+      "reference" : "claude-sonnet-4@20250514",
+      "updated_at" : 1747882800000,
+      "icon_url" : "https://chat.lab.epam.com/themes/anthropic.svg",
+      "owner" : "organization-owner",
+      "object" : "model",
+      "max_retry_attempts" : 5,
+      "input_attachment_types" : [
+        "*/*"
+      ],
+      "capabilities" : {
+        "embeddings" : false,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : true
+      },
+      "id" : "claude-sonnet-4@20250514",
+      "description_keywords" : [
+        "Text Generation",
+        "Image Recognition",
+        "Continue Supported",
+        "GCP"
+      ],
+      "lifecycle_status" : "generally-available",
+      "model" : "claude-sonnet-4@20250514",
+      "pricing" : {
+        "prompt" : "0.000003",
+        "completion" : "0.000015",
+        "unit" : "token"
+      },
+      "display_name" : "Anthropic Claude (VertexAI)",
+      "display_version" : "4 Sonnet",
+      "created_at" : 1747882800000,
+      "features" : {
+        "temperature" : true,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : true,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : false,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      },
+      "limits" : {
+        "max_total_tokens" : 200000,
+        "max_completion_tokens" : 64000
+      },
+      "description" : "Claude Sonnet 4 is Anthropic's mid-size model that balances performance with cost. It surpasses its predecessor, Claude Sonnet 3.7, across coding and reasoning while responding more precisely to steering. Use cases include coding tasks such as code reviews and bug fixes, AI assistants, efficient research, and large-scale content generation and analysis."
+    },
+    {
+      "status" : "succeeded",
+      "defaults" : {
+        "max_tokens" : 32000
+      },
+      "reference" : "claude-opus-4@20250514",
+      "updated_at" : 1747882800000,
+      "icon_url" : "https://chat.lab.epam.com/themes/anthropic.svg",
+      "owner" : "organization-owner",
+      "object" : "model",
+      "max_retry_attempts" : 5,
+      "input_attachment_types" : [
+        "*/*"
+      ],
+      "capabilities" : {
+        "embeddings" : false,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : true
+      },
+      "id" : "claude-opus-4@20250514",
+      "description_keywords" : [
+        "Text Generation",
+        "Image Recognition",
+        "Continue Supported",
+        "GCP"
+      ],
+      "lifecycle_status" : "generally-available",
+      "model" : "claude-opus-4@20250514",
+      "pricing" : {
+        "prompt" : "0.000015",
+        "completion" : "0.000075",
+        "unit" : "token"
+      },
+      "display_name" : "Anthropic Claude (VertexAI)",
+      "display_version" : "4 Opus",
+      "created_at" : 1747882800000,
+      "features" : {
+        "temperature" : true,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : true,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : false,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      },
+      "limits" : {
+        "max_total_tokens" : 200000,
+        "max_completion_tokens" : 32000
+      },
+      "description" : "Claude Opus 4 is Anthropic's most powerful model to date. Claude Opus 4 excels at coding, with sustained performance on complex, long-running tasks and agent workflows. Use cases include advanced coding work, autonomous AI agents, agentic search and research, tasks that require complex problem solving, and long-running tasks that require precise content management."
+    },
+    {
+      "status" : "succeeded",
+      "defaults" : {
+        "max_tokens" : 32000
+      },
+      "reference" : "claude-opus-4-1@20250805",
+      "updated_at" : 1754535600000,
+      "icon_url" : "https://chat.lab.epam.com/themes/anthropic.svg",
+      "owner" : "organization-owner",
+      "object" : "model",
+      "max_retry_attempts" : 5,
+      "input_attachment_types" : [
+        "*/*"
+      ],
+      "capabilities" : {
+        "embeddings" : false,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : true
+      },
+      "id" : "claude-opus-4-1@20250805",
+      "description_keywords" : [
+        "Text Generation",
+        "Image Recognition",
+        "Continue Supported",
+        "GCP"
+      ],
+      "lifecycle_status" : "generally-available",
+      "model" : "claude-opus-4-1@20250805",
+      "pricing" : {
+        "prompt" : "0.000015",
+        "completion" : "0.000075",
+        "unit" : "token"
+      },
+      "display_name" : "Anthropic Claude (VertexAI)",
+      "display_version" : "4.1 Opus",
+      "created_at" : 1754535600000,
+      "features" : {
+        "temperature" : true,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : true,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : false,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      },
+      "limits" : {
+        "max_total_tokens" : 200000,
+        "max_completion_tokens" : 32000
+      },
+      "description" : "The next generation of Anthropic’s most powerful model yet, Claude Opus 4.1 is an industry leader for coding. It delivers sustained performance on long-running tasks that require focused effort and thousands of steps, significantly expanding what AI agents can solve. Claude Opus 4.1 is ideal for powering frontier agent products and features."
+    },
+    {
+      "status" : "succeeded",
+      "defaults" : {
+        "max_tokens" : 64000
+      },
+      "reference" : "claude-haiku-4-5@20251001",
+      "updated_at" : 1759320000000,
+      "icon_url" : "https://chat.lab.epam.com/themes/anthropic.svg",
+      "owner" : "organization-owner",
+      "object" : "model",
+      "max_retry_attempts" : 5,
+      "input_attachment_types" : [
+        "*/*"
+      ],
+      "capabilities" : {
+        "embeddings" : false,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : true
+      },
+      "id" : "claude-haiku-4-5@20251001",
+      "description_keywords" : [
+        "Text Generation",
+        "Image Recognition",
+        "Continue Supported",
+        "GCP"
+      ],
+      "lifecycle_status" : "generally-available",
+      "model" : "claude-haiku-4-5@20251001",
+      "pricing" : {
+        "prompt" : "0.0000008",
+        "completion" : "0.000004",
+        "unit" : "token"
+      },
+      "display_name" : "Anthropic Claude (VertexAI)",
+      "display_version" : "4.5 Haiku",
+      "created_at" : 1728961200000,
+      "features" : {
+        "temperature" : true,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : true,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : false,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      },
+      "limits" : {
+        "max_total_tokens" : 200000,
+        "max_completion_tokens" : 64000
+      },
+      "description" : "Claude Haiku 4.5 delivers near-frontier performance for a wide range of use cases, and stands out as one of the best coding and agent models–with the right speed and cost to power free products and high-volume user experiences."
+    },
+    {
+      "status" : "succeeded",
+      "defaults" : {
+        "max_tokens" : 64000
+      },
+      "reference" : "claude-sonnet-4-5@20250929",
+      "updated_at" : 1759320000000,
+      "icon_url" : "https://chat.lab.epam.com/themes/anthropic.svg",
+      "owner" : "organization-owner",
+      "object" : "model",
+      "max_retry_attempts" : 5,
+      "input_attachment_types" : [
+        "*/*"
+      ],
+      "capabilities" : {
+        "embeddings" : false,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : true
+      },
+      "id" : "claude-sonnet-4-5@20250929",
+      "description_keywords" : [
+        "Text Generation",
+        "Image Recognition",
+        "Continue Supported",
+        "GCP"
+      ],
+      "lifecycle_status" : "generally-available",
+      "model" : "claude-sonnet-4-5@20250929",
+      "pricing" : {
+        "prompt" : "0.000003",
+        "completion" : "0.000015",
+        "unit" : "token"
+      },
+      "display_name" : "Anthropic Claude (VertexAI)",
+      "display_version" : "4.5 Sonnet",
+      "created_at" : 1727578800000,
+      "features" : {
+        "temperature" : true,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : true,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : false,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      },
+      "limits" : {
+        "max_total_tokens" : 200000,
+        "max_completion_tokens" : 64000
+      },
+      "description" : "Anthropic's most powerful model for powering real-world agents, with industry leading capabilities around coding, computer use, cybersecurity, and working with office files like spreadsheets."
+    },
+    {
+      "id" : "text-multilingual-embedding-002",
+      "limits" : {
+        "max_prompt_tokens" : 2048
+      },
+      "owner" : "organization-owner",
+      "created_at" : 1672534800,
+      "pricing" : {
+        "prompt" : "0.000000025347",
+        "unit" : "token"
+      },
+      "defaults" : {
+
+      },
+      "capabilities" : {
+        "embeddings" : true,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : false
+      },
+      "description_keywords" : [
+
+      ],
+      "object" : "model",
+      "display_name" : "Google text-mulitlingual-embedding-002",
+      "updated_at" : 1672534800,
+      "lifecycle_status" : "generally-available",
+      "reference" : "text-multilingual-embedding-002",
+      "max_retry_attempts" : 5,
+      "model" : "text-multilingual-embedding-002",
+      "status" : "succeeded",
+      "features" : {
+        "temperature" : true,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : true,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : false,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      }
+    },
+    {
+      "id" : "deepseek-r1",
+      "description" : "DeepSeek R1 is an advanced AI reasoning model developed by the Chinese company DeepSeek, which has gained global attention for its performance and open-source approach. Released on January 20, 2025, it is the first publicly available model to rival OpenAI's o1 in reasoning tasks. **Usage Recommendations:** 1) Set the temperature within the range of 0.5-0.7. 2) Avoid adding a system prompt; all instructions should be contained within the user prompt.",
+      "lifecycle_status" : "generally-available",
+      "owner" : "organization-owner",
+      "created_at" : 1672534800,
+      "pricing" : {
+        "prompt" : "0.00000148",
+        "completion" : "0.00000594",
+        "unit" : "token"
+      },
+      "defaults" : {
+
+      },
+      "capabilities" : {
+        "embeddings" : false,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : true
+      },
+      "icon_url" : "https://chat.lab.epam.com/themes/deepseek.svg",
+      "object" : "model",
+      "display_name" : "DeepSeek R1",
+      "display_version" : "Azure: deepseek.r1 v1",
+      "updated_at" : 1672534800,
+      "description_keywords" : [
+        "Text Generation",
+        "Azure",
+        "Reasoning"
+      ],
+      "reference" : "deepseek-r1",
+      "max_retry_attempts" : 5,
+      "model" : "deepseek-r1",
+      "status" : "succeeded",
+      "features" : {
+        "temperature" : true,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : true,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : false,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      }
+    },
+    {
+      "id" : "gpt-oss-120b",
+      "description" : "<span style='color:red'>Limited resources.</span> GPT OSS 120B is OpenAI's flagship open-weight reasoning model with 120 billion total parameters (5.1B active via MoE architecture), released under the Apache 2.0 license. It achieves near-parity with OpenAI o4-mini on core reasoning benchmarks while running efficiently on a single 80GB GPU . The model supports three reasoning effort levels (low, medium, high), provides full chain-of-thought reasoning, and excels at tool use, coding, and mathematics ",
+      "lifecycle_status" : "generally-available",
+      "owner" : "organization-owner",
+      "created_at" : 1754377200000,
+      "pricing" : {
+        "prompt" : "0.00000015",
+        "completion" : "0.0000006",
+        "unit" : "token"
+      },
+      "defaults" : {
+
+      },
+      "capabilities" : {
+        "embeddings" : false,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : true
+      },
+      "icon_url" : "https://chat.lab.epam.com/themes/gpt3.svg",
+      "object" : "model",
+      "display_name" : "GPT OSS 120B",
+      "display_version" : "latest",
+      "updated_at" : 1754377200000,
+      "description_keywords" : [
+        "Text Generation",
+        "Azure",
+        "Reasoning"
+      ],
+      "reference" : "gpt-oss-120b",
+      "max_retry_attempts" : 5,
+      "model" : "gpt-oss-120b",
+      "status" : "succeeded",
+      "features" : {
+        "temperature" : true,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : true,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : false,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      }
+    },
+    {
+      "status" : "succeeded",
+      "defaults" : {
+
+      },
+      "reference" : "o1-mini-2024-09-12",
+      "tokenizer_model" : "gpt-4-0314",
+      "updated_at" : 1726099200000,
+      "icon_url" : "https://chat.lab.epam.com/themes/gpt3.svg",
+      "owner" : "organization-owner",
+      "object" : "model",
+      "max_retry_attempts" : 5,
+      "capabilities" : {
+        "embeddings" : false,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : true
+      },
+      "id" : "o1-mini-2024-09-12",
+      "description_keywords" : [
+        "Text Generation",
+        "Reasoning",
+        "Azure"
+      ],
+      "lifecycle_status" : "generally-available",
+      "model" : "o1-mini-2024-09-12",
+      "pricing" : {
+        "prompt" : "0.00000121",
+        "completion" : "0.00000484",
+        "unit" : "token"
+      },
+      "display_name" : "OpenAI o1-mini",
+      "display_version" : "2024-09-12",
+      "created_at" : 1726099200000,
+      "features" : {
+        "temperature" : false,
+        "tokenize" : false,
+        "system_prompt" : false,
+        "addons" : false,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : false,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      },
+      "limits" : {
+        "max_total_tokens" : 128000
+      },
+      "description" : "OpenAI o1-mini is a smaller and faster version of the OpenAI o1 reasoning model. O-serries models spend more time processing and understanding the user's request, making them exceptionally strong in areas like science, coding, and math compared to previous iterations."
+    },
+    {
+      "status" : "succeeded",
+      "defaults" : {
+
+      },
+      "reference" : "o3-mini-2025-01-31",
+      "tokenizer_model" : "gpt-4-0314",
+      "updated_at" : 1738368000000,
+      "icon_url" : "https://chat.lab.epam.com/themes/gpt3.svg",
+      "owner" : "organization-owner",
+      "object" : "model",
+      "max_retry_attempts" : 5,
+      "capabilities" : {
+        "embeddings" : false,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : true
+      },
+      "id" : "o3-mini-2025-01-31",
+      "description_keywords" : [
+        "Text Generation",
+        "Structured Output",
+        "Functions",
+        "Azure",
+        "Reasoning",
+        "Development"
+      ],
+      "lifecycle_status" : "generally-available",
+      "model" : "o3-mini-2025-01-31",
+      "pricing" : {
+        "prompt" : "0.0000011",
+        "completion" : "0.0000044",
+        "unit" : "token"
+      },
+      "display_name" : "OpenAI o3-mini",
+      "display_version" : "2025-01-31",
+      "created_at" : 1738368000000,
+      "features" : {
+        "temperature" : false,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : false,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : true,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      },
+      "limits" : {
+        "max_completion_tokens" : 100000,
+        "max_prompt_tokens" : 200000
+      },
+      "description" : "The OpenAI o3-mini model, launched on January 31, 2025, is a state-of-the-art language model designed to enhance reasoning tasks, particularly in STEM fields. It offers significant improvements in speed, cost efficiency, and safety over its predecessors. The o3-mini processes responses faster and is 63% cheaper to run than the o1-mini model, making it a cost-effective solution for developers and AI enthusiasts. While it excels in complex reasoning tasks, it does not support vision-related capabilities, focusing instead on delivering precise and efficient performance in technical applications."
+    },
+    {
+      "status" : "succeeded",
+      "defaults" : {
+
+      },
+      "reference" : "o3-2025-04-16",
+      "tokenizer_model" : "gpt-4-0314",
+      "updated_at" : 1744844400000,
+      "icon_url" : "https://chat.lab.epam.com/themes/gpt3.svg",
+      "owner" : "organization-owner",
+      "object" : "model",
+      "max_retry_attempts" : 5,
+      "capabilities" : {
+        "embeddings" : false,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : true
+      },
+      "id" : "o3-2025-04-16",
+      "description_keywords" : [
+        "Text Generation",
+        "Image Recognition",
+        "Structured Output",
+        "Functions",
+        "Azure",
+        "Reasoning"
+      ],
+      "lifecycle_status" : "generally-available",
+      "model" : "o3-2025-04-16",
+      "pricing" : {
+        "prompt" : "0.00001",
+        "completion" : "0.00004",
+        "unit" : "token"
+      },
+      "display_name" : "OpenAI o3",
+      "display_version" : "2025-04-16",
+      "created_at" : 1744844400000,
+      "features" : {
+        "temperature" : false,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : false,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : true,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      },
+      "limits" : {
+        "max_completion_tokens" : 100000,
+        "max_prompt_tokens" : 200000
+      },
+      "description" : "Most powerful reasoning model that pushes the frontier across coding, math, science, visual perception, and more"
+    },
+    {
+      "status" : "succeeded",
+      "defaults" : {
+
+      },
+      "reference" : "o4-mini-2025-04-16",
+      "tokenizer_model" : "gpt-4-0314",
+      "updated_at" : 1744844400000,
+      "icon_url" : "https://chat.lab.epam.com/themes/gpt3.svg",
+      "owner" : "organization-owner",
+      "object" : "model",
+      "max_retry_attempts" : 5,
+      "capabilities" : {
+        "embeddings" : false,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : true
+      },
+      "id" : "o4-mini-2025-04-16",
+      "description_keywords" : [
+        "Text Generation",
+        "Image Recognition",
+        "Structured Output",
+        "Functions",
+        "Azure",
+        "Reasoning"
+      ],
+      "lifecycle_status" : "generally-available",
+      "model" : "o4-mini-2025-04-16",
+      "pricing" : {
+        "prompt" : "0.0000011",
+        "completion" : "0.0000044",
+        "unit" : "token"
+      },
+      "display_name" : "OpenAI o4-mini",
+      "display_version" : "2025-04-16",
+      "created_at" : 1744844400000,
+      "features" : {
+        "temperature" : false,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : false,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : true,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      },
+      "limits" : {
+        "max_completion_tokens" : 100000,
+        "max_prompt_tokens" : 200000
+      },
+      "description" : "Smaller model optimized for fast, cost-efficient reasoning - it achieves remarkable performance for its size and cost, particularly in math, coding"
+    },
+    {
+      "status" : "succeeded",
+      "defaults" : {
+
+      },
+      "reference" : "o1-2024-12-17",
+      "tokenizer_model" : "gpt-4-0314",
+      "updated_at" : 1734393600000,
+      "icon_url" : "https://chat.lab.epam.com/themes/gpt3.svg",
+      "owner" : "organization-owner",
+      "object" : "model",
+      "max_retry_attempts" : 5,
+      "capabilities" : {
+        "embeddings" : false,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : true
+      },
+      "id" : "o1-2024-12-17",
+      "description_keywords" : [
+        "Text Generation",
+        "Structured Output",
+        "Functions",
+        "Reasoning",
+        "Azure"
+      ],
+      "lifecycle_status" : "generally-available",
+      "model" : "o1-2024-12-17",
+      "pricing" : {
+        "prompt" : "0.000015",
+        "completion" : "0.00006",
+        "unit" : "token"
+      },
+      "display_name" : "OpenAI o1",
+      "display_version" : "2024-12-17",
+      "created_at" : 1734393600000,
+      "features" : {
+        "temperature" : false,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : false,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : true,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      },
+      "limits" : {
+        "max_total_tokens" : 200000,
+        "max_completion_tokens" : 100000
+      },
+      "description" : "OpenAI o1 model is specifically designed to tackle reasoning and problem-solving tasks with increased focus and capability. Model spends more time processing and understanding the user's request, making them exceptionally strong in areas like science, coding, and math compared to previous iterations."
+    },
+    {
+      "id" : "sora-2025-05-02",
+      "description" : "<span style='color:red'>Limited quota.</span> Sora is OpenAI's newest frontier in generative media - a state-of-the-art video model capable of creating richly detailed, dynamic clips with audio from natural language or images. Built on years of research into multimodal diffusion and trained on diverse visual data, Sora brings a deep understanding of 3D space, motion, and scene continuity to text-to-video generation.",
+      "lifecycle_status" : "generally-available",
+      "owner" : "organization-owner",
+      "created_at" : 1733745600000,
+      "pricing" : {
+        "prompt" : "0",
+        "completion" : "0.15",
+        "unit" : "token"
+      },
+      "defaults" : {
+        "custom_fields" : {
+          "configuration" : {
+            "n_seconds" : 5,
+            "n_variants" : 1
+          }
+        }
+      },
+      "capabilities" : {
+        "embeddings" : false,
+        "fine_tune" : false,
+        "inference" : false,
+        "completion" : false,
+        "scale_types" : [
+          "standard"
+        ],
+        "chat_completion" : true
+      },
+      "icon_url" : "https://chat.lab.epam.com/themes/gpt3.svg",
+      "object" : "model",
+      "display_name" : "OpenAI Sora",
+      "display_version" : "1",
+      "updated_at" : 1733745600000,
+      "description_keywords" : [
+        "Video Generation",
+        "Azure"
+      ],
+      "reference" : "sora-2025-05-02",
+      "max_retry_attempts" : 5,
+      "model" : "sora-2025-05-02",
+      "status" : "succeeded",
+      "features" : {
+        "temperature" : true,
+        "tokenize" : false,
+        "system_prompt" : true,
+        "addons" : true,
+        "configuration" : false,
+        "seed" : false,
+        "allow_resume" : true,
+        "cache" : false,
+        "content_parts" : false,
+        "accessible_by_per_request_key" : true,
+        "truncate_prompt" : false,
+        "tools" : false,
+        "folder_attachments" : false,
+        "rate" : false,
+        "url_attachments" : false,
+        "auto_caching" : false,
+        "parallel_tool_calls" : true
+      }
+    }
+  ],
+  "object" : "list"
 }

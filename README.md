@@ -43,15 +43,15 @@ By completing this task, you will learn:
    ```
    task/
    ├── models/
-   │   ├── conversation.py   ✅ Complete
-   │   ├── message.py        ✅ Complete  
-   │   └── role.py           ✅ Complete
+   │   ├── conversation.py   ✅ Complete - Chat history storage
+   │   ├── message.py        ✅ Complete - Message model (role + content)
+   │   └── role.py           ✅ Complete - Role enum (system/user/assistant)
    ├── clients/
-   │   ├── base.py           ✅ Complete
-   │   ├── client.py         🚧 TODO: Implement methods
-   │   └── custom_client.py  🚧 TODO: Implement methods
-   ├── app.py                🚧 TODO: Implement main logic
-   └── constants.py          ✅ Update API key
+   │   ├── base.py           ✅ Complete - Abstract base class
+   │   ├── client.py         🚧 TODO: DialClient (using aidial-client library)
+   │   └── custom_client.py  🚧 TODO: CustomDialClient (using raw HTTP)
+   ├── app.py                🚧 TODO: Implement main chat loop
+   └── constants.py          ⚠️  Set DIAL_API_KEY environment variable
    ```
 
 ## 📝 Your Tasks
@@ -61,22 +61,23 @@ By completing this task, you will learn:
 ### 1. Complete `app.py`
 Implement the `start()` function:
 
-- Create DIAL client instance (it will use the aidial-client lib)
-- Handle user input and conversation flow
-- Choose between streaming and regular completion
+- Create client instance (`DialClient` or `CustomDialClient`)
+- Get system prompt from user or use default
+- Handle user input in a loop and maintain conversation history
+- Choose between streaming and regular completion based on `stream` parameter
 
-### 2. Complete `client.py`
+### 2. Complete `client.py` (DialClient class)
+Implement these methods using the `aidial-client` library:
+
+- **`__init__()`** - Create `Dial` and `AsyncDial` client instances
+- **`get_completion()`** - Synchronous API request using `Dial`
+- **`stream_completion()`** - Asynchronous streaming request using `AsyncDial`
+
+### 3. Complete `custom_client.py` (CustomDialClient class)
 Implement these methods following the TODO comments:
 
-- **`get_completion()`** - Synchronous API request
-- **`stream_completion()`** - Asynchronous streaming request
-
-### 3. Complete `custom_client.py`
-Implement these methods following the TODO comments:
-
-- **`get_completion()`** - Synchronous API request
-- **`stream_completion()`** - Asynchronous streaming request
-- **`_get_content_snippet()`** - Parse streaming data chunks
+- **`get_completion()`** - Synchronous API request using `requests`
+- **`stream_completion()`** - Asynchronous streaming request using `aiohttp`
 
 ### 4. Run application:
 - From IDE runner or terminal:

@@ -5,6 +5,10 @@ from task.models.message import Message
 
 
 class BaseClient(ABC):
+    """
+    Abstract base class for DIAL API clients.
+    Handles API key validation and defines the interface for completion methods.
+    """
 
     def __init__(self, deployment_name: str):
         api_key = API_KEY
